@@ -1,18 +1,17 @@
-/*shared css rules for default pages*/
+/* Shared rules for every page. */
 :root {
 	--base: 1rem;
 
-	--size-xsm:calc(var(--base) * 0.75);
-	--size-sm:var(--base);
-	--size-md:calc(var(--base) * 1.25);
-	--size-lg:calc(var(--base) * 1.75);
-	--size-xlg:calc(var(--base) * 2.5);
-	--size-xxlg:calc(var(--base) * 3.5);
+	--size-xsm: calc(var(--base) * 0.75);
+	--size-sm: var(--base);
+	--size-md: calc(var(--base) * 1.25);
+	--size-lg: calc(var(--base) * 1.75);
+	--size-xlg: calc(var(--base) * 2.5);
+	--size-xxlg: calc(var(--base) * 3.5);
 
 	--font-screens: 'VT323', monospace;
 	--font-screens-text: 'IBM Plex Mono', monospace;
-	--font-interface: 'Atkinson Hyperlegible', sans-serif;
-	--font-interface-text: 'Noto Sans', sans-serif;
+	--font-interface: Verdana, Tahoma, sans-serif;
 	--font-words: 'Inter', sans-serif;
 
 	/* early desktop */
@@ -28,17 +27,28 @@
 	--color-web-text: #242d39;
 	--color-web-quiet: #5c6571;
 
+	/* 2000s operating system colors */
+	--color-win-gray: #c0c0c0;
+	--color-win-title: #000080;
+
 	/* now */
 	--color-now: #f5f5f7;
 	--color-now-ink: #1d1d1f;
-	--color-now-quiet: #6e6e73;
+	--color-now-quiet: #3c3c43; /* darker by default, for high contrast */
 	--color-now-blue: #0071e3;
 	--color-now-segment: #e8e8ed;
 }
 
-/*baseline doc setup acting like defualt setting for all pages*/
+/* When increase contrast is not on, uses softer gray */
+@media (prefers-contrast: no-preference) {
+	:root {
+		--color-now-quiet: #6e6e73;
+	}
+}
+
+/* baseline doc setup */
 body {
-	background-color: var(--white);
+	background-color: var(--color-now);
 	color: var(--color-now-ink);
 	font-family: var(--font-words);
 	font-size: var(--size-sm);
@@ -55,6 +65,7 @@ header {
 
 .site-title {
 	font-weight: 700;
+	margin-block: 0;
 }
 
 nav {
@@ -68,76 +79,46 @@ a {
 	color: var(--color-now-ink);
 }
 
+/* keyboard focus indicator */
+a:focus-visible {
+	outline: 0.125rem dotted var(--color-now-ink);
+}
+
+/*Links fade into their hover color when reduced motion is not on*/
+@media (prefers-reduced-motion: no-preference) {
+	a {
+		transition: background-color 0.2s linear, color 0.2s linear;
+	}
+}
+
 main, footer {
 	padding-block: var(--size-lg);
-	padding-inline: var(--size-sm);
+	padding-inline: var(--size-xsm);
 }
 
+/* Auto breaks long words */
 article {
 	max-inline-size: 65ch;
+	hyphens: auto;
 }
 
+/* text-wrap pretty keeps single words from sitting alone and causing the orphan */
 p {
 	margin-block: var(--size-sm);
+	text-wrap: pretty;
 }
 
-/*Inteded just for landing page*/
+h1, h2, h3 {
+	text-wrap: balance;
+}
+
 h1 {
 	font-size: var(--size-xxlg);
 	font-weight: 700;
 	line-height: 1;
-	text-wrap: balance;
 }
 
 h2 {
 	color: var(--color-now-quiet);
 	font-size: var(--size-md);
 }
-
-.intro {
-	color: var(--color-now-quiet);
-	font-size: var(--size-md);
-	max-inline-size: 40ch;
-}
-
-.era-screens {
-	background-color: var(--color-bar);
-	font-family: var(--font-screens);
-	font-size: var(--size-md);
-	text-align: center;
-	padding-block: 0.25rem;
-	margin-block: var(--size-lg);
-}
-
-.era-interface {
-	background-color: var(--color-web-blue);
-	color: var(--white);
-	font-family: var(--font-interface);
-	font-size: var(--size-xsm);
-	font-weight: 700;
-	text-transform: uppercase;
-	padding-inline: var(--size-xsm);
-	border-radius: 0.5rem;
-	padding-block: 0.25rem;
-	margin-block: var(--size-lg);
-}
-
-.era-words {
-	color: var(--color-now-blue);
-	font-weight: 600;
-	display: inline-block;
-	background-color: var(--color-now-segment);
-	border-radius: 999px;
-	padding-block: 0.25rem;
-	padding-inline: var(--size-sm);
-	margin-block: var(--size-lg);
-}
-
-
-
-@media (width > 800px){
-	h1 {
-		font-size: calc(var(--base) * 7);
-	}
-}
-

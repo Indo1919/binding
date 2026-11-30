@@ -8,11 +8,13 @@
 		<style>
 			@import 'styles/reset.css' layer(reset);
 			@import 'styles/common.css' layer(common);
+			@import 'styles/landing.css' layer(page);
 		</style>
+
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=VT323&display=swap" rel="stylesheet">
-		
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=VT323&display=swap" rel="stylesheet">
+
 	</head>
 
 	<body>
@@ -20,6 +22,7 @@
 			<p class="site-title">Binding</p>
 
 		<nav>
+				<a href="./">Contents</a>
 				<a href="direction-1/">01 What Screens Want</a>
 				<a href="direction-2/">02 Interface Writing</a>
 				<a href="direction-3/">03 Words as Material</a>
@@ -29,45 +32,74 @@
 
 	<main>
 		<section>
-				<h1>The Language of Interfaces</h1>
+			<h1>The Language of Interfaces</h1>
 
-				<p>Three talks about how interfaces speak to the people who use them. Frank Chimero asks what screens want, and Nicole Fenton writes about interface writing and about words as material. The text is intentiaonally set in a different era of interface design to tell the story and arguments of each of the articles. The designs are set in early personal computers, the 2000s web, and the way the UI now are made for screens we use now.</p>
+			<p class="intro">Three talks about how interfaces speak to the people who use them. Frank Chimero asks what screens want, and Nicole Fenton writes about interface writing and about words as material. Each text is intentionally set in a different era of interface design to tell its story: early personal computers, the 2000s web, and the screens we use now.</p>
 		</section>
 
 		<section>
-		<h2>Contents</h2>
+			<h2>Contents</h2>
 
-		<!-- Ordered list because the texts go in order, oldest era to newest with intent -->
+			<!-- Ordered list because the texts go in order, oldest era to newest with intent -->
 			<ol>
 				<li>
-					<p class="era-screens">01 / Early personal computing</p>
-					<h3><a href="direction-1/">What Screens Want</a></h3>
-					<p>November 14, 2013</p>
-					<p>By Frank Chimero</p>
+					<p class="bar-screens">01 / Early computing</p>
+					<h3>What Screens Want</h3>
+					<p class="author">By Frank Chimero</p>
+
+					<div>
+						<p class="chapter">The Aspirin</p>
+						<p class="chapter">Software</p>
+						<p class="chapter">The Horse</p>
+						<p class="chapter">Designing for Screens</p>
+						<p class="chapter">Animation</p>
+						<p class="chapter">Abstraction</p>
+					</div>
+
+					<p class="read-screens"><a href="direction-1/">Read</a></p>
 				</li>
 
 				<li>
-					<p class="era-interface">02 / The 2000s web</p>
-					<h3><a href="direction-2/">Interface Writing: Code for Humans</a></h3>
-					<p>August 2, 2014</p>
-					<p>By Nicole Fenton</p>
+					<p class="bar-interface">02 / The 2000s web</p>
+					<p class="menu">File Edit View Help</p>
+					<h3>Interface Writing: Code for Humans</h3>
+					<p class="author">By Nicole Fenton</p>
+
+					<div>
+						<p class="chapter">Interface writing</p>
+						<p class="chapter">Tips</p>
+					</div>
+
+					<p class="read-interface"><a href="direction-2/">Read</a></p>
 				</li>
 
 				<li>
-					<p class="era-words">03 / Now</p>
-					<h3><a href="direction-3/">Words as Material</a></h3>
-					<p>March 12, 2015</p>
-					<p>By Nicole Fenton</p>
+					<p class="bar-words">03 / Now</p>
+					<h3>Words as Material</h3>
+					<p class="author">By Nicole Fenton</p>
+
+					<div>
+						<p class="chapter">How design works</p>
+						<p class="chapter">How communication works</p>
+						<p class="chapter">How writing fits in</p>
+						<p class="chapter">The gap between us</p>
+						<p class="chapter">What are words for</p>
+						<p class="chapter">Understand and clarify the problem</p>
+						<p class="chapter">More people, more problems</p>
+					</div>
+
+					<p class="read-words"><a href="direction-3/">Read</a></p>
 				</li>
 			</ol>
-
-	</section>
+		</section>
 	</main>
 
 	<footer>
+		<h2>Colophon</h2>
 
-		<p>Designed and built by Matias Indacochea Typography and Interaction, Parsons, 2026.</p>
+		<p class="colophon">Binding project is three readings about interfaces, each set in the look of its own era of interface design. What Screens Want is set in VT323 and IBM Plex Mono, Interface Writing in Tahoma and Verdana, and Words as Material and this page in Inter. Texts by Frank Chimero and Nicole Fenton.</p>
 
+		<p>Designed and built in HTML and CSS by Matias Indacochea for Typography and Interaction, Parsons, 2026.</p>
 	</footer>
 
 	</body>
