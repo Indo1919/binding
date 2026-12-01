@@ -9,11 +9,6 @@
 			@import '../styles/common.css' layer(common);
 			@import 'style.css' layer(page);
 		</style>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=VT323&display=swap" rel="stylesheet">
 	</head>
 
 	<body>
@@ -28,14 +23,36 @@
 		</header>
 
 	<main>
-	<article>
 		<p class="era">02 / The 2000s web</p>
+		<p class="menu">File Edit View Help</p>
+
+		<!-- The folder pane, like the left side of a Windows 95 Explorer window -->
+		<aside>
+			<nav>
+			<ol>
+				<li><a href="#interface-writing">Interface writing</a></li>
+				<li><a href="#tips">Tips</a>
+			<ol>
+				<li><a href="#start-with-questions">Start with questions</a></li>
+				<li><a href="#be-a-good-tour-guide">Be a good tour guide</a></li>
+				<li><a href="#turn-your-chair">Turn your chair</a></li>
+				<li><a href="#show-you-care">Show you care</a></li>
+				<li><a href="#write-iteratively">Write iteratively</a></li>
+			</ol>
+
+			</li>
+			</ol>
+			</nav>
+		</aside>
+
+	<article>
 
 			<h1>Interface Writing: Code for Humans</h1>
 
-			<p> <time> August 2, 2014 </time> </p>
+			<!-- p because this is a line of text, not a container like section or div -->
+			<p class="info"><time>August 2, 2014</time></p>
 
-			<p>By Nicole Fenton</p>
+			<p class="info">By Nicole Fenton</p>
 
 		<p>I gave this talk at Burlington Ruby Conference in Vermont and Blend Conference in Charlotte, North Carolina.</p>
 
@@ -72,7 +89,7 @@
 
 	<p class="image-description">A bridge with a person walking on the sidewalk portion of it</p>
 
-<section>
+<section id="interface-writing">
 		<h2>Interface writing</h2>
 
 			<ul>
@@ -169,7 +186,7 @@
 
 	</section>
 
-	<section>
+	<section id="tips">
 
 		<h2>Tips</h2>
 

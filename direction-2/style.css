@@ -1,137 +1,142 @@
-/*taking design inspiration from the Fenton articles the intent behind this direction is for it to communicate the idea of change over time. A screen changes, a conversation moving to what is next, and an idea that is going through drafts and evolivng. This design is intended to communicate more like a film poster and a film strip behind it.*/
-
-/*general doc setup*/
+/* general doc setup */
 body {
-	background-color: var(--color-web);
-	color: var(--color-web-text);
+	background-color: var(--color-win-desk);
+	color: var(--black);
 	font-family: var(--font-interface);
-	font-size: calc(var(--base) * 1.125);
+	font-size: var(--size-sm);
 	line-height: 1.6;
-	padding-block: var(--size-sm);
 }
 
-/*The blue bar at the top*/
+/* the top bar: gray, intentionally relating to 2000s ui */
 header {
-	background-color: var(--white);
-	gap: 0;
-	padding-block: 0;
-	padding-inline: 0;
-	margin-inline: var(--size-sm);
+	background-color: var(--color-win-gray);
 }
 
 .site-title {
-	background-color: var(--color-web-light);
-	color: var(--color-web-blue);
-	font-size: var(--size-md);
 	font-weight: 700;
-	padding-block: var(--size-xsm);
-	padding-inline: var(--size-sm);
-	margin-block: 0;
 }
 
 nav {
-	font-weight: 700;
-	gap: var(--size-lg);
-	padding-block: var(--size-sm);
-	padding-inline: var(--size-sm);
+	font-weight: 400;
 }
 
 a {
-	color: var(--color-web-blue);
+	color: var(--color-win-title);
 }
 
-main, footer {
-	background-color: var(--white);
-	margin-inline: var(--size-sm);
+/* a gray frame around everything inside main communicating the visual design of a window */
+main {
+	background-color: var(--color-win-gray);
+	padding: 0.1875rem;
 }
 
-footer {
-	display: flex;
-	gap: var(--size-sm);
-	font-weight: 700;
-}
-
+/* title bar */
 .era {
-	color: var(--color-web-blue);
-	font-size: var(--size-sm);
+	background-color: var(--color-win-title);
+	color: var(--white);
 	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
+	margin-block: 0;
+	padding-block: 0.25rem;
+	padding-inline: var(--size-sm);
+}
+
+/* the menu bar */
+.menu {
+	font-size: calc(var(--base) * 0.875);
+	margin-block: 0;
+	padding-block: 0.25rem;
+	padding-inline: var(--size-sm);
+}
+
+/* the folder only appears on desktop */
+aside {
+	display: none;
+}
+
+/* white page inside the 2000s window */
+article {
+	background-color: var(--white);
+	padding-inline: var(--size-sm);
+	padding-block-end: var(--size-xlg);
 }
 
 h1, h2, h3 {
-	color: var(--color-web-blue);
 	font-weight: 700;
 }
 
 h1 {
-	font-size: var(--size-xlg);
+	color: var(--color-win-title);
+	font-size: calc(var(--base) * 2.25);
 	line-height: 1.1;
-	text-wrap: balance;
+	padding-block-start: var(--size-lg);
+}
+
+.info {
+	color: var(--color-web-quiet);
+	font-size: calc(var(--base) * 0.875);
+	margin-block: var(--size-xsm);
+}
+
+section {
+	padding-block-start: var(--size-lg);
 }
 
 h2 {
-	background-color: var(--color-web-light);
-	border-radius: 0.5rem;
-	font-size: var(--size-lg);
-	padding-block: var(--size-xsm);
+	background-color: var(--color-win-gray);
+	color: var(--black);
+	font-size: var(--size-md);
+	padding-block: 0.25rem;
 	padding-inline: var(--size-sm);
 }
 
 h3 {
+	color: var(--color-win-title);
 	font-size: var(--size-md);
+	padding-block-start: var(--size-md);
 }
 
-time {
-	color: var(--color-web-quiet);
+/* light gray box like a list inside a 2000s window */
+article {
+	ul, ol {
+		background-color: var(--color-bar);
+		padding-block: var(--size-sm);
+		padding-inline: var(--size-lg);
+	}
 }
 
-ul, ol {
-	background-color: var(--color-web-light);
-	border-radius: 0.5rem;
-	color: var(--color-web-blue);
-	font-weight: 700;
-	padding-block: var(--size-sm);
-	padding-inline: var(--size-lg);
-	font-size: var(--size-md);
-}
-
+/* before (from the CSS lesson's nesting example) adds the word "Image" at the start of every description box, on its own line and in bold */
 .image-description {
-	background-color: var(--color-web);
-	border-radius: 0.5rem;
-	color: var(--color-web-quiet);
-	font-size: var(--size-sm);
+	background-color: var(--color-win-gray);
+	font-size: calc(var(--base) * 0.875);
 	padding: var(--size-sm);
+	margin-block: var(--size-md);
+
+	&::before {
+		content: 'Image';
+		display: block;
+		font-weight: 700;
+	}
 }
 
+/* quotes are in a small dialog box and with a title bar to keep the desing intentionally consistent */
 blockquote {
-	background-color: var(--color-web-blue);
-	border-radius: 0.5rem;
-	color: var(--white);
-	font-style: italic;
-	padding: var(--size-md);
-}
+	background-color: var(--color-win-gray);
+	padding: 0.1875rem;
+	margin-block: var(--size-xlg);
 
-/*for bigger screens*/
-@media (width > 800px) {
-
-	header, main, footer {
-		margin-inline: var(--size-xlg);
+	&::before {
+		content: 'Quote';
+		display: block;
+		background-color: var(--color-win-title);
+		color: var(--white);
+		font-weight: 700;
+		padding-block: 0.25rem;
+		padding-inline: var(--size-sm);
 	}
 
-	body {
-		padding-block: var(--size-xlg);
-	}
-
-	main {
-		padding-inline: var(--size-xlg);
-	}
-
-	footer {
-		padding-inline: var(--size-xlg);
-	}
-
-	h1 {
-		font-size: var(--size-xxlg);
+	p {
+		background-color: var(--white);
+		margin-block: 0;
+		padding: var(--size-md);
 	}
 }
