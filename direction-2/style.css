@@ -107,7 +107,7 @@ article {
 /* before (from the CSS lesson's nesting example) adds the word "Image" at the start of every description box, on its own line and in bold */
 .image-description {
 	background-color: var(--color-win-gray);
-	font-size: calc(var(--base) * 0.875);
+	font-size: var(--size-sm);
 	padding: var(--size-sm);
 	margin-block: var(--size-md);
 
@@ -138,5 +138,125 @@ blockquote {
 		background-color: var(--white);
 		margin-block: 0;
 		padding: var(--size-md);
+	}
+}
+
+/* gray bar that stays along the bottom of the screen */
+footer {
+	position: sticky;
+	inset-block-end: 0;
+	display: flex;
+	gap: var(--size-xsm);
+	background-color: var(--color-win-gray);
+	font-weight: 700;
+	padding-block: var(--size-xsm);
+
+	a {
+		background-color: var(--color-bar);
+		color: var(--black);
+		padding-block: 0.25rem;
+		padding-inline: var(--size-md);
+	}
+
+	a:hover, a:focus-visible {
+		background-color: var(--color-win-title);
+		color: var(--white);
+	}
+}
+
+#write-iteratively ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-xsm);
+	background-color: var(--white);
+	padding-inline: 0;
+
+	li {
+		display: block;
+		background-color: var(--color-win-gray);
+		font-weight: 700;
+		padding-block: 0.25rem;
+		padding-inline: var(--size-md);
+	}
+}
+
+/* for bigger screens */
+@media (width > 800px) {
+	header {
+		flex-direction: row;
+		gap: var(--size-lg);
+	}
+
+	header, footer {
+		padding-inline: var(--size-xlg);
+	}
+
+	main {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.1875rem;
+		margin: var(--size-xlg);
+	}
+
+	.era, .menu {
+		flex-basis: 100%;
+	}
+
+	/* white list on the left that stays in place */
+	aside {
+		display: block;
+		position: sticky;
+		inset-block-start: 0;
+		align-self: start;
+		flex-basis: 18rem;
+		background-color: var(--white);
+		padding-block: var(--size-sm);
+
+		ol {
+			padding-inline: var(--size-sm);
+		}
+
+		/* a plain block, so the list has no numbers */
+		li {
+			display: block;
+		}
+
+		/* the five tips sit one step in, like folders inside a folder */
+		ol ol {
+			padding-inline: var(--size-md);
+		}
+
+		a {
+			display: block;
+			color: var(--black);
+			padding-block: 0.25rem;
+			padding-inline: var(--size-xsm);
+		}
+
+		a:hover, a:focus-visible {
+			background-color: var(--color-win-title);
+			color: var(--white);
+		}
+	}
+
+	/* the document fills the rest of the window */
+	article {
+		flex-basis: 30rem;
+		flex-grow: 1;
+		max-inline-size: 100%;
+		font-size: calc(var(--base) * 1.125);
+		padding-inline: var(--size-xlg);
+		padding-block-end: calc(var(--base) * 4);
+
+		/* long lists line up in two columns */
+		ul {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			column-gap: var(--size-xlg);
+		}
+	}
+
+	h1 {
+		font-size: var(--size-xxlg);
 	}
 }
