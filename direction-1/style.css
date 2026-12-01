@@ -1,11 +1,11 @@
-/*Idea is to represent an early desktop computer as the articles topics are around interfaces and designing for them. Designed to look like old systtem windows and old interface highlights with intent. Fonts chosen are made to communicate the screen voice and then Atkinson is used to made it easy to read while still communicating intent.*/
+/*Idea is to represent an early desktop computer as the articles topics are around interfaces and designing for them. Designed to look like old systtem windows and old interface highlights with intent. Fonts chosen are made to communicate the screen voice and then IBM Plex Mono is used to made it easy to read while still communicating intent.*/
 
-/*general doc setup*/
+/* general doc setup */
 body {
 	background-color: var(--color-desk);
 	color: var(--black);
 	font-family: var(--font-screens);
-	font-size: calc(var(--base) * 1.4);
+	font-size: var(--size-md);
 	line-height: 1.4;
 }
 
@@ -14,14 +14,11 @@ header {
 }
 
 .site-title {
-	font-family: var(--font-screens);
 	font-size: var(--size-lg);
 	font-weight: 400;
 }
 
 nav {
-	font-family: var(--font-screens);
-	font-size: var(--size-md);
 	font-weight: 400;
 }
 
@@ -29,47 +26,112 @@ a {
 	color: var(--black);
 }
 
-article {
-	background-color: var(--white);
-	padding-inline: var(--size-md);
-	padding-block-end: var(--size-lg);
+main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-lg);
 }
 
-.era {
-	background-color: var(--color-bar);
+/* black frame */
+aside, article {
+	background-color: var(--black);
+	padding: 0.19rem;
+}
+
+/* title bar */
+.window-bar, .era {
+	background-color: var(--black);
+	color: var(--white);
 	font-family: var(--font-screens);
 	font-size: var(--size-md);
-	text-align: center;
+	line-height: 1.4;
 	margin-block: 0;
-	margin-inline: calc(-1 * var(--size-md));
+	padding-block: 0.25rem;
+	padding-inline: var(--size-sm);
+}
+
+/* the chapters window */
+aside {
+	nav {
+		display: block;
+	}
+
+	ol {
+		background-color: var(--color-bar);
+		margin-block: 0;
+		padding-block: var(--size-xsm);
+		padding-inline: 0;
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+	}
+
+	a {
+		padding-block: var(--size-xsm);
+		padding-inline: var(--size-sm);
+	}
+
+	a:hover, a:focus-visible {
+		background-color: var(--black);
+		color: var(--white);
+	}
+}
+
+article {
+	font-family: var(--font-screens-text);
+	font-size: calc(var(--base) * 1.125);
+	line-height: 1.65;
+
+	div {
+		background-color: var(--color-bar);
+		padding-inline: var(--size-sm);
+		padding-block-end: var(--size-xlg);
+	}
 }
 
 h1 {
 	font-family: var(--font-screens);
-	font-size: calc(var(--size-xxlg) * 1.5);
+	font-size: calc(var(--base) * 4.5);
 	font-weight: 400;
 	line-height: 0.9;
+	margin-block: var(--size-md);
+	padding-block-start: var(--size-md);
 }
 
+section {
+	padding-block-start: var(--size-lg);
+}
+
+/* each chapter title is a black bar that sticks to the top of the screen for readability */
 h2 {
+	position: sticky;
+	inset-block-start: 0;
 	background-color: var(--black);
 	color: var(--white);
 	font-family: var(--font-screens);
 	font-size: var(--size-xlg);
 	font-weight: 400;
-	padding-inline: var(--size-xsm);
+	line-height: 1.2;
+	margin-block: var(--size-lg);
+	padding-block: 0.25rem;
+	padding-inline: var(--size-sm);
 }
 
 h3 {
 	font-family: var(--font-screens);
-	font-size: var(--size-lg);
+	font-size: var(--size-xlg);
 	font-weight: 400;
+	line-height: 1;
+	margin-block: var(--size-md);
 }
 
 .image-description {
-	background-color: var(--color-bar);
-	font-size: calc(var(--base) * 1.1);
+	background-color: var(--white);
+	font-size: var(--size-sm);
 	padding: var(--size-sm);
+	margin-block: var(--size-md);
 }
 
 mark {
@@ -77,19 +139,15 @@ mark {
 	color: var(--white);
 }
 
-.custom-underline {
-	text-decoration: underline;
-}
-
 blockquote {
-	background-color: var(--color-bar);
-	padding: var(--size-sm);
+	background-color: var(--white);
+	padding: var(--size-md);
+	margin-block: var(--size-xlg);
 }
 
 footer {
 	display: flex;
-	gap: var(--size-sm);
-	font-family: var(--font-screens);
+	gap: var(--size-md);
 	font-size: var(--size-md);
 }
 
@@ -109,12 +167,3 @@ footer {
 		padding-inline: calc(var(--base) * 4);
 		padding-block-end: calc(var(--base) * 4);
 	}
-
-	.era {
-		margin-inline: calc(var(--base) * -4);
-	}
-
-	h1 {
-		font-size: calc(var(--base) * 7);
-	}
-}

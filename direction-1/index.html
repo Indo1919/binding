@@ -9,9 +9,10 @@
 			@import '../styles/common.css' layer(common);
 			@import 'style.css' layer(page);
 		</style>
+
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=VT323&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
 	</head>
 
 	<body>
@@ -27,33 +28,53 @@
 	</header>
 
 	<main>
+
+		<!--Second window for lists of reading breakpoints-->
+		<aside>
+		<p class="window-bar">Chapters</p>
+
+		<nav>
+			<ol>
+				<li><a href="#aspirin">01 The Aspirin</a></li>
+				<li><a href="#software">02 Software</a></li>
+				<li><a href="#horse">03 The Horse</a></li>
+				<li><a href="#screens">04 Designing for Screens</a></li>
+				<li><a href="#animation">05 Animation</a></li>
+				<li><a href="#abstraction">06 Abstraction</a></li>
+			</ol>
+		</nav>
+		</aside>
+
 	<article>
-		<p class="era">01 / Early personal computing</p>
-			<h1> What Screens Want</h1>
-			<p> <time> November 14, 2013 </time> </p>
+		<p class="era">01 / Early computing</p>
+
+		<!--Inside black frame -->
+		<div>
+			<h1>What Screens Want</h1>
+			<p><time>November 14, 2013</time></p>
 			<p>By Frank Chimero</p>
 
-		<p>These thoughts on digital canvases were first presented on <a href="https://2013.buildconf.com/#conference"> November 14, 2013 at Build in Belfast, N. Ireland </a>. This page is an adaptation of my talk.</p>
+		<p>These thoughts on digital canvases were first presented on <a href="https://2013.buildconf.com/#conference">November 14, 2013 at Build in Belfast, N. Ireland </a>. This page is an adaptation of my talk.</p>
 
 		<p> The past two years were a wild chase for answers. I read books, looked at art, listened to my heroes, and sketched out scratchy thoughts of my own to search for any sensible response to a question that had been lodged in my head for months: What does it mean to natively design for screens?</p>
 
 		<p>I couldn’t get the question out of my head. I tried to find its contours, and just as I thought I had made some progress on a response, a new part of the picture appeared and showed I only had a shadow of an answer. After many failures, I began to see which approaches worked better. The way toward an answer is never what you expect, so I was surprised that mine began with a routine trip to the pharmacy.</p>
 
-	<section>
+	<section id="aspirin">
 		<h2>The Aspirin</h2>
 
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
 
 	<p class="image-description"> Imagine three small white pills, like <a href="https://www.tums.com/">Tums</a> but much smaller, with ASPIRIN stamped around the edges.</p>
 
-		<p> These are <a href="https://en.wikipedia.org/wiki/Aspirin"> aspirin</a> pills. I’m not big on medicating, so my aspirin purchase was the first in a long time. When I rattled a few of the pills out of the bottle, I noticed they seemed to be a lot smaller than I remembered.</p>
+		<p> These are <a href="https://en.wikipedia.org/wiki/Aspirin">aspirin</a> pills. I’m not big on medicating, so my aspirin purchase was the first in a long time. When I rattled a few of the pills out of the bottle, I noticed they seemed to be a lot smaller than I remembered.</p>
 
 		<p>I went online to see what was going on. It seems pharmaceutical companies have been able to make the active drug in aspirin more effective in the past few decades. The tiny aspirin pills are hardly aspirin at all, and the drug’s current version is so potent and physically minuscule that it must be padded with a filler substance to make the pill large enough to pick up and put in your mouth. Literally, you couldn’t grasp it without the padding.</p>
 
 		<p> When I read that, it occurred to me that we’ve been living through a similar situation with computers. I mean, have you looked at technology recently and taken stock? Things have changed under us. We take it for granted, because the transition was so fast and thorough.</p>
 
 
-		<p> I remember my first cellular phone. It came in a bag and we called it a <a href="https://en.wikipedia.org/wiki/Car_phone"> car phone</a>. Now the phone fits in your pocket and you can use the damn thing to start a car. It’s remarkable.</p>
+		<p> I remember my first cellular phone. It came in a bag and we called it a <a href="https://en.wikipedia.org/wiki/Car_phone">car phone</a>. Now the phone fits in your pocket and you can use the damn thing to start a car. It’s remarkable.</p>
 
 		<p>And I think about my first computer. The monitor sat on top the computer like an ugly, stupid hat: one big, dull box on top of another. But now they’re all the same thing. Your computer is a big, shiny pane of glass that spans the length of your desk.</p>
 
@@ -94,8 +115,9 @@
 	</section>
 
 
-	<section>
-	<h2> Software</h2>
+	<section id="software">
+	<h2>Software</h2>
+
 		<p>Have you noticed what’s happened to <a href="https://en.wikipedia.org/wiki/Software">software</a> in the last ten years?</p>
 
 		<p>It’s become something in its own right.</p>
@@ -106,7 +128,7 @@
 
 		<p>It’s not been long since the word software was an insult. Nasty and complicated, remember? Not any more. It’s as if we suddenly changed our attitude to what real meant and recognized software for what it is: </p>
 
-		<p> <span class="custom-underline">something that permits us to do things we couldn’t possibly do if they had to be made with the so called real thing.</span></p>
+		<p> <em>something that permits us to do things we couldn’t possibly do if they had to be made with the so called real thing.</em></p>
 
 		<p>Now it’s everywhere. I mean, look at this office.</p>
 
@@ -151,14 +173,14 @@
 
 		<p> There are two main ideological camps. <mark>On one side, you have proponents for flat design, the folks who say that because screens are flat, the designs should be too, and we should remove any hint or reference to the three-dimensional world because computing is something else entirely.</mark></p>
 
-		<p>On the other side, you have folks who believe in the value of skeuomorphs as near-tangible, visible metaphors. This is the tribe of <a href="https://www.zdnet.com/article/lickable-buttons/"> lickable buttons</a>, realistic textures, folded paper, and stitched leather.</p>
+		<p>On the other side, you have folks who believe in the value of skeuomorphs as near-tangible, visible metaphors. This is the tribe of <a href="https://www.zdnet.com/article/lickable-buttons/">clickable buttons</a>, realistic textures, folded paper, and stitched leather.</p>
 
 		<p> Any reasonable person would say the best approach is somewhere in the middle, but both arguments fail because they are based on aesthetics. Leaning on the look of things is a tempting argument to make: screens are output devices, after all. But, it’s a shallow answer to a deep question. I’ll do my best to refute both of these arguments.</p>
 
 		<p> I’m going to use horses in this example, because horses are cool, and I need to circle back to them in a minute.</p>
 	</section>
 
-	<section>
+	<section id="horse">
 		<h2>The Horse</h2>
 
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
@@ -218,8 +240,7 @@
 		<p> Muybridge’s crazy horse experiment eventually led us to the familiar glow of the screen. If you’re like me, and consider Muybridge’s work as one of the main inroads to the creation of screens, it becomes apparent that web and interaction design are just as much children of filmmaking as they are of graphic design. Maybe even more so. After all, we both work on screens, and manage time, movement, and most importantly, change. So what does all of this mean? I think the grain of screens has been there since the beginning. It’s not tied to an aesthetic. Screens don’t care what the horses look like. They just want them to move. They want the horses to change</p>
 	</section>
 
-	<section>
-
+	<section id="screens">
 		<h2>Designing for Screens</h2>
 
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
@@ -239,7 +260,7 @@
 
 		<li>It’s building a responsive website for a little company.</li>
 
-		<li>It’s using movement to <span class="custom-underline"> more clearly describe the steps of a complicated process.</span></li>
+		<li>It’s using movement to <em>more clearly describe the steps of a complicated process.</em></li>
 	</ul>
 
 		<p> There are many more examples, and I’m sure you can think of some too. I break flux into three levels:</p>
@@ -277,7 +298,7 @@
 	</section>
 
 
-	<section>
+	<section id="animation">
 	<h2>Animation</h2>
 
 		<p> Movement, change, and animation are a lot more than ways to delight users: they are a functional method for design. These examples are essentially animated wireframes, but extra detail isn’t needed. Designing how things change and move is enough for us to understand what they are and the relationships between them. You don’t need the heavy-handed metaphor, because the information is baked into the element’s behavior, not its aesthetics.</p>
@@ -290,7 +311,7 @@
 
 		<p> We need to work as a community to develop a language of transformation so we can talk to one another. And we probably need to steal these words from places like animation, theater, puppetry, dance, and choreography. Words matter. They are abstractions, too—an interface to thought and understanding by communication. The words we use mold our perception of our work and the world around us. They become a frame, just like the interfaces we design.</p>
 
-		<p> At Build 2012, Ethan Marcotte gave a lecture called <a href="https://vimeo.com/63525054">“The Map is not the Territory.” </a>It was a talk about abstractions, looked at through the lens of maps and physical terrain. The longer I’ve considered Ethan’s thoughts, the more I believe cartography is an apt metaphor for our industry’s current situation. The builders of interfaces in a technology-laden, abstracted, and mediated world hold sway, much like mapmakers do.</p>
+		<p> At Build 2012, Ethan Marcotte gave a lecture called <a href="https://vimeo.com/63525054">“The Map is not the Territory.”</a> It was a talk about abstractions, looked at through the lens of maps and physical terrain. The longer I’ve considered Ethan’s thoughts, the more I believe cartography is an apt metaphor for our industry’s current situation. The builders of interfaces in a technology-laden, abstracted, and mediated world hold sway, much like mapmakers do.</p>
 
 		<p> Rather than try to make that case myself, I’ve got a clip for you about maps. It’s from <em>The West Wing.</em></p>
 
@@ -301,7 +322,7 @@
 		<p> For example, a few years ago, I flew to Hong Kong from Chicago, and my brain just about broke because the flight path took us over the North Pole. I forgot that was even possible! My brain was so programmed with representations and maps that I, well, forgot that Earth is a sphere, and you can navigate it any which way you want—not just east and west. An abstraction’s distortion blinded me to a portion of the reality. Abstractions always distort and omit, because they have to. The trick is to be mindful it is happening.</p>
 	</section>
 
-	<section>
+	<section id="abstraction">
 	<h2>Abstraction</h2>
 
 	<p class="image-description"> The classroom world map: the Americas on the left, Europe and Africa near the middle, and Asia and Australia to the right. North is at the top.</p>
@@ -358,7 +379,7 @@
 
 		<p>Thanks for looking.</p>
 	</section>
-
+	</div>
 	</article>
 	</main>
 
