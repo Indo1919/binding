@@ -45,6 +45,7 @@ aside, article {
 	font-family: var(--font-screens);
 	font-size: var(--size-md);
 	line-height: 1.4;
+	text-align: center;
 	margin-block: 0;
 	padding-block: 0.25rem;
 	padding-inline: var(--size-sm);
@@ -69,7 +70,7 @@ aside {
 	}
 
 	a {
-		padding-block: var(--size-xsm);
+		padding-block: calc(var(--size-xsm) / 2);
 		padding-inline: var(--size-sm);
 	}
 
@@ -81,7 +82,7 @@ aside {
 
 article {
 	font-family: var(--font-screens-text);
-	font-size: calc(var(--base) * 1.125);
+	font-size: var(--size-sm);
 	line-height: 1.65;
 
 	div {
@@ -100,8 +101,19 @@ h1 {
 	padding-block-start: var(--size-md);
 }
 
+.info {
+	font-size: var(--size-sm);
+	margin-block: var(--size-xsm);
+}
+
 section {
 	padding-block-start: var(--size-lg);
+
+	/* So it does not get the pages padding */
+	div {
+		padding-inline: 0;
+		padding-block-end: 0;
+	}
 }
 
 /* each chapter title is a black bar that sticks to the top of the screen for readability */
@@ -132,6 +144,15 @@ h3 {
 	font-size: var(--size-sm);
 	padding: var(--size-sm);
 	margin-block: var(--size-md);
+
+	&::before {
+		content: 'Image';
+		display: block;
+		font-family: var(--font-screens);
+		font-size: var(--size-md);
+		line-height: 1;
+		margin-block: 0.25rem;
+	}
 }
 
 mark {
@@ -147,23 +168,101 @@ blockquote {
 
 footer {
 	display: flex;
-	gap: var(--size-md);
+	gap: var(--size-sm);
 	font-size: var(--size-md);
+
+	a {
+		background-color: var(--black);
+		border-radius: var(--size-xsm);
+		color: var(--white);
+		padding-block: 0.25rem;
+		padding-inline: var(--size-md);
+	}
+
+	a:hover, a:focus-visible {
+		background-color: var(--white);
+		color: var(--black);
+	}
 }
 
-/*for bigger screens*/
+/* for bigger screens: two windows side by side */
 @media (width > 800px) {
-
 	header {
 		flex-direction: row;
 		gap: var(--size-lg);
 	}
 
-	main {
+	main, footer {
 		padding-inline: var(--size-xlg);
 	}
 
-	article {
-		padding-inline: calc(var(--base) * 4);
-		padding-block-end: calc(var(--base) * 4);
+	main {
+		display: grid;
+		grid-template-columns: minmax(12rem, 15rem) 1fr;
+		gap: var(--size-xlg);
 	}
+
+	aside {
+		position: sticky;
+		inset-block-start: var(--size-lg);
+		align-self: start;
+	}
+
+	/* the reading window fills the rest of the screen, instead of the 65ch limit */
+	article {
+		max-inline-size: 100%;
+
+		div {
+			padding-inline: var(--size-xlg);
+			padding-block-end: calc(var(--base) * 4);
+		}
+	}
+
+	section {
+		div {
+			padding-inline: 0;
+			padding-block-end: 0;
+		}
+	}
+
+	h1 {
+		font-size: calc(var(--base) * 8);
+		padding-block-start: var(--size-xlg);
+	}
+
+	h2 {
+		margin-block: var(--size-xlg);
+	}
+}
+
+/* for wide screens: the reading window becomes a page spread. The opening paragraphs run large across the top, and each chapter's title sits in its own column beside the text and stays in view while you read it. */
+@media (width > 1100px) {
+	h1 {
+		font-size: calc(var(--base) * 10);
+	}
+
+	/* the opening paragraphs, set larger like the start of a magazine article */
+	.intro {
+		font-size: var(--size-md);
+		line-height: 1.5;
+		max-inline-size: 65ch;
+	}
+
+	section {
+		display: grid;
+		grid-template-columns: 14rem 1fr;
+		gap: var(--size-xlg);
+		padding-block-start: var(--size-xxlg);
+
+		/* the line length from the Box Model lesson */
+		p, ul, blockquote {
+			max-inline-size: 80ch;
+		}
+	}
+
+	h2 {
+		align-self: start;
+		inset-block-start: var(--size-lg);
+		margin-block: 0;
+	}
+}

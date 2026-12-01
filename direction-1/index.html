@@ -51,18 +51,19 @@
 		<!--Inside black frame -->
 		<div>
 			<h1>What Screens Want</h1>
-			<p><time>November 14, 2013</time></p>
-			<p>By Frank Chimero</p>
+			<!-- p because this is a line of text, not a container like section or div-->
+			<p class="info"><time>November 14, 2013</time></p>
+			<p class="info">By Frank Chimero</p>
 
-		<p>These thoughts on digital canvases were first presented on <a href="https://2013.buildconf.com/#conference">November 14, 2013 at Build in Belfast, N. Ireland </a>. This page is an adaptation of my talk.</p>
+		<p class="intro">These thoughts on digital canvases were first presented on <a href="https://2013.buildconf.com/#conference">November 14, 2013 at Build in Belfast, N. Ireland</a>. This page is an adaptation of my talk.</p>
 
-		<p> The past two years were a wild chase for answers. I read books, looked at art, listened to my heroes, and sketched out scratchy thoughts of my own to search for any sensible response to a question that had been lodged in my head for months: What does it mean to natively design for screens?</p>
+		<p class="intro">The past two years were a wild chase for answers. I read books, looked at art, listened to my heroes, and sketched out scratchy thoughts of my own to search for any sensible response to a question that had been lodged in my head for months: What does it mean to natively design for screens?</p>
 
-		<p>I couldn’t get the question out of my head. I tried to find its contours, and just as I thought I had made some progress on a response, a new part of the picture appeared and showed I only had a shadow of an answer. After many failures, I began to see which approaches worked better. The way toward an answer is never what you expect, so I was surprised that mine began with a routine trip to the pharmacy.</p>
+		<p class="intro">I couldn’t get the question out of my head. I tried to find its contours, and just as I thought I had made some progress on a response, a new part of the picture appeared and showed I only had a shadow of an answer. After many failures, I began to see which approaches worked better. The way toward an answer is never what you expect, so I was surprised that mine began with a routine trip to the pharmacy.</p>
 
 	<section id="aspirin">
 		<h2>The Aspirin</h2>
-
+		<div>
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
 
 	<p class="image-description"> Imagine three small white pills, like <a href="https://www.tums.com/">Tums</a> but much smaller, with ASPIRIN stamped around the edges.</p>
@@ -112,11 +113,13 @@
 
 		<p>(Please imagine I’m doing this in a charming British accent.)</p>
 
+		</div>
 	</section>
 
 
 	<section id="software">
 	<h2>Software</h2>
+		<div>
 
 		<p>Have you noticed what’s happened to <a href="https://en.wikipedia.org/wiki/Software">software</a> in the last ten years?</p>
 
@@ -173,16 +176,19 @@
 
 		<p> There are two main ideological camps. <mark>On one side, you have proponents for flat design, the folks who say that because screens are flat, the designs should be too, and we should remove any hint or reference to the three-dimensional world because computing is something else entirely.</mark></p>
 
-		<p>On the other side, you have folks who believe in the value of skeuomorphs as near-tangible, visible metaphors. This is the tribe of <a href="https://www.zdnet.com/article/lickable-buttons/">clickable buttons</a>, realistic textures, folded paper, and stitched leather.</p>
+		<p>On the other side, you have folks who believe in the value of skeuomorphs as near-tangible, visible metaphors. This is the tribe of <a href="https://www.zdnet.com/article/lickable-buttons/">lickable buttons</a>, realistic textures, folded paper, and stitched leather.</p>
 
 		<p> Any reasonable person would say the best approach is somewhere in the middle, but both arguments fail because they are based on aesthetics. Leaning on the look of things is a tempting argument to make: screens are output devices, after all. But, it’s a shallow answer to a deep question. I’ll do my best to refute both of these arguments.</p>
 
 		<p> I’m going to use horses in this example, because horses are cool, and I need to circle back to them in a minute.</p>
+		</div>
+
 	</section>
+
 
 	<section id="horse">
 		<h2>The Horse</h2>
-
+		<div>
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
 
 	<p class="image-description"> Picture the most typical horse</p>
@@ -238,11 +244,13 @@
 		<p> And you know, these little animations look awfully similar to animated <a href="https://en.wikipedia.org/wiki/GIF">GIFs</a>. Seems that any time screens appear, some kind of short, looping animated imagery of animals shows up, as if they were a natural consequence of screens.</p>
 
 		<p> Muybridge’s crazy horse experiment eventually led us to the familiar glow of the screen. If you’re like me, and consider Muybridge’s work as one of the main inroads to the creation of screens, it becomes apparent that web and interaction design are just as much children of filmmaking as they are of graphic design. Maybe even more so. After all, we both work on screens, and manage time, movement, and most importantly, change. So what does all of this mean? I think the grain of screens has been there since the beginning. It’s not tied to an aesthetic. Screens don’t care what the horses look like. They just want them to move. They want the horses to change</p>
+
+		</div>
 	</section>
 
 	<section id="screens">
 		<h2>Designing for Screens</h2>
-
+		<div>
 <!-- Trying to structure the article into sections to breakdown the wall of text-->
 
 		<p>Designing for screens is managing that change. To put a finer head on it, <mark> the grain of screens is something I call flux </mark>.</p>
@@ -295,11 +303,14 @@
 		<p> This is a sticky label. <mark> It’s handy if you’re scrolling through a long list, because it keeps useful metadata present and visible.</mark> </p>
 
 		<p> And last is a comment field with progressive disclosure. <mark>This method allows the designer to reduce UI components to their essence.</mark> Input forms are only revealed when necessary to avoid confusion, and the animation aids them in understanding the origin of the new form fields.</p>
+
+		</div>
 	</section>
 
 
 	<section id="animation">
 	<h2>Animation</h2>
+		<div>
 
 		<p> Movement, change, and animation are a lot more than ways to delight users: they are a functional method for design. These examples are essentially animated wireframes, but extra detail isn’t needed. Designing how things change and move is enough for us to understand what they are and the relationships between them. You don’t need the heavy-handed metaphor, because the information is baked into the element’s behavior, not its aesthetics.</p>
 
@@ -320,20 +331,24 @@
 		<p> But an abstraction can only give you one facet of a complex reality. Things get bad when those abstractions become the terms your mind uses to consider the thing itself—you mistake the map as the territory. And it’s funny how those maps begin to mold your understanding of the world around you.</p>
 
 		<p> For example, a few years ago, I flew to Hong Kong from Chicago, and my brain just about broke because the flight path took us over the North Pole. I forgot that was even possible! My brain was so programmed with representations and maps that I, well, forgot that Earth is a sphere, and you can navigate it any which way you want—not just east and west. An abstraction’s distortion blinded me to a portion of the reality. Abstractions always distort and omit, because they have to. The trick is to be mindful it is happening.</p>
+
+		</div>
+
 	</section>
 
 	<section id="abstraction">
 	<h2>Abstraction</h2>
+		<div>
 
-	<p class="image-description"> The classroom world map: the Americas on the left, Europe and Africa near the middle, and Asia and Australia to the right. North is at the top.</p>
+		<p class="image-description"> The classroom world map: the Americas on the left, Europe and Africa near the middle, and Asia and Australia to the right. North is at the top.</p>
 
 		<p>If I asked you to picture the world, you probably think of this.</p>
 
-	<p class="image-description"> Shift that map sideways. The Pacific Ocean is now in the middle, with Asia and Australia on the left and the Americas on the right.</p>
+		<p class="image-description"> Shift that map sideways. The Pacific Ocean is now in the middle, with Asia and Australia on the left and the Americas on the right.</p>
 
 		<p> But there’s nothing that says you couldn’t think of it like this.</p>
 
-	<p class="image-description"> Now flip the map upside down. The places haven’t changed, only where you expect to find them.</p>
+		<p class="image-description"> Now flip the map upside down. The places haven’t changed, only where you expect to find them.</p>
 
 		<p> Or even like this. Who says north is up?</p>
 
@@ -378,6 +393,8 @@
 		<p>And then we have to build it.</p>
 
 		<p>Thanks for looking.</p>
+		</div>
+
 	</section>
 	</div>
 	</article>
@@ -390,5 +407,6 @@
 		<a id="O-Article" href="https://frankchimero.com/blog/2013/what-screens-want/">Original Article</a>
 
 	</footer>
+
 </body>
 </html>
