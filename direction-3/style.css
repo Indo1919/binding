@@ -1,11 +1,9 @@
-/*chimero in this article describes interfaces llike maps that help us understand something and always leaves things out. Fenton does the same in interface writing and words as materials that shared language work the same way. The intent of this design direction is like an old printed map with warm paper and nacy ink as well as a blue signifiying a shallow water*/
-
-/*general doc setup*/
+/* general doc setup */
 body {
 	background-color: var(--color-now);
 	color: var(--color-now-ink);
 	font-family: var(--font-words);
-	font-size: calc(var(--base) * 1.125);
+	font-size: calc(var(--base) * 1.07);
 	line-height: 1.6;
 }
 
@@ -18,88 +16,65 @@ header {
 }
 
 nav {
-	background-color: var(--color-now-segment);
-	border-radius: 0.625rem;
-	font-size: var(--size-sm);
 	font-weight: 500;
-	padding-block: var(--size-xsm);
-	padding-inline: var(--size-sm);
+}
+
+header nav a {
+	padding-block: 0.63rem;
 }
 
 a {
 	color: var(--color-now-ink);
 }
 
-article {
-	background-color: var(--white);
-	border-radius: 1.75rem;
-	padding: var(--size-lg);
-}
-
-.era {
-	color: var(--color-now-blue);
-	font-weight: 600;
-}
-
-h1 {
-	font-size: var(--size-xxlg);
-	font-weight: 700;
-	line-height: 1.05;
-	text-wrap: balance;
-}
-
-time {
-	color: var(--color-now-quiet);
-}
-
-h2 {
-	color: var(--color-now-ink);
-	font-size: var(--size-lg);
-	font-weight: 700;
-	line-height: 1.2;
-	margin-block: var(--size-xlg);
-}
-
-h3 {
-	font-size: var(--size-md);
-	font-weight: 700;
-	margin-block: var(--size-lg);
-}
-
-blockquote {
-	background-color: var(--color-now);
-	border-radius: 1.25rem;
-	padding-block: var(--size-sm);
-	padding-inline: var(--size-md);
-}
-
-footer {
+/* list of sections */
+main {
 	display: flex;
-	gap: var(--size-sm);
-	font-weight: 500;
+	flex-direction: column;
+	gap: var(--size-lg);
 }
 
-/*for bigger screens*/
-@media (width > 800px) {
+/* the small gray label above the list */
+.list-title {
+	color: var(--color-now-quiet);
+	font-size: calc(var(--base) * 0.82);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-block: var(--size-xsm);
+	padding-inline: var(--size-sm);
+}
 
-	header {
-		flex-direction: row;
-		gap: var(--size-lg);
+/* white rows on one rounded card */
+aside {
+
+	nav {
+		display: block;
 	}
 
-	main {
-		padding-inline: var(--size-xlg);
+	ol {
+		display: flex;
+		flex-direction: column;
+		background-color: var(--white);
+		border-radius: var(--size-sm);
+		margin-block: 0;
+		padding-block: var(--size-xsm);
+		padding-inline: 0;
 	}
 
-	article {
-		padding: calc(var(--base) * 3.5);
+	li {
+		display: block;
+		background-color: var(--white);
 	}
 
-	h1 {
-		font-size: calc(var(--base) * 5.25);
+	a {
+		display: block;
+		color: var(--color-now-blue);
+		padding-block: 0.63rem;
+		padding-inline: var(--size-sm);
 	}
 
-	h2 {
-		font-size: calc(var(--base) * 2.25);
+	a:hover, a:focus-visible {
+		background-color: var(--color-now);
 	}
 }
