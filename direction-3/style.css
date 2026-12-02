@@ -3,7 +3,7 @@ body {
 	background-color: var(--color-now);
 	color: var(--color-now-ink);
 	font-family: var(--font-words);
-	font-size: calc(var(--base) * 1.07);
+	font-size: var(--size-sm);
 	line-height: 1.6;
 }
 
@@ -27,6 +27,11 @@ a {
 	color: var(--color-now-ink);
 }
 
+a:focus-visible {
+	outline: 0.1875rem solid var(--color-now-blue);
+	border-radius: var(--size-xsm);
+}
+
 /* list of sections */
 main {
 	display: flex;
@@ -47,7 +52,6 @@ main {
 
 /* white rows on one rounded card */
 aside {
-
 	nav {
 		display: block;
 	}
@@ -76,5 +80,184 @@ aside {
 
 	a:hover, a:focus-visible {
 		background-color: var(--color-now);
+	}
+}
+
+article {
+	background-color: var(--white);
+	border-radius: var(--size-lg);
+	padding: var(--size-md);
+
+	a {
+		color: var(--color-now-blue);
+	}
+}
+
+.era {
+	color: var(--color-now-quiet);
+	font-size: calc(var(--base) * 0.82);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	margin-block: 0;
+}
+
+h1 {
+	font-size: calc(var(--base) * 2.75);
+	font-weight: 700;
+	line-height: 1.05;
+	margin-block: var(--size-md);
+}
+
+/* date and author */
+.info {
+	color: var(--color-now-quiet);
+	font-size: var(--size-sm);
+	margin-block: var(--size-xsm);
+}
+
+section {
+	padding-block-start: var(--size-lg);
+}
+
+h2 {
+	color: var(--color-now-ink);
+	font-size: var(--size-lg);
+	font-weight: 700;
+	line-height: 1.2;
+	margin-block: var(--size-md);
+}
+
+h3 {
+	font-size: var(--size-md);
+	font-weight: 700;
+	margin-block: var(--size-md);
+}
+
+/* gray rounded panel */
+blockquote {
+	background-color: var(--color-now);
+	border-radius: var(--size-md);
+	padding-block: var(--size-xsm);
+	padding-inline: var(--size-md);
+	margin-block: var(--size-lg);
+}
+
+/* set up this way using hashtag so only the replies inside this div get the bubble style, not every quote */
+#how-design-works div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-md);
+	margin-block: var(--size-lg);
+}
+
+figure {
+	margin-block: 0;
+
+	blockquote {
+		background-color: var(--color-now-segment);
+		border-radius: var(--size-lg);
+		margin-block: 0;
+	}
+}
+
+/* the name under each bubble, small and gray */
+figcaption {
+	color: var(--color-now-quiet);
+	font-size: calc(var(--base) * 0.875);
+	padding-block-start: var(--size-xsm);
+	padding-inline: var(--size-md);
+}
+
+/* Again here to target with hashtag */
+#quiz ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-xsm);
+	padding-inline: 0;
+
+	li {
+		display: block;
+		background-color: var(--color-now-segment);
+		border-radius: var(--size-lg);
+		font-size: var(--size-sm);
+		padding-block: 0.25rem;
+		padding-inline: var(--size-sm);
+	}
+}
+
+footer {
+	display: flex;
+	gap: var(--size-lg);
+	font-weight: 500;
+
+	a {
+		color: var(--color-now-blue);
+		padding-block: 0.63;
+	}
+}
+
+/* for bigger screens: a sidebar on the left like a Mac app */
+@media (width > 800px) {
+	header {
+		flex-direction: row;
+		gap: var(--size-lg);
+	}
+
+	header, main, footer {
+		padding-inline: var(--size-xlg);
+	}
+
+	main {
+		flex-direction: row;
+		gap: var(--size-xlg);
+	}
+
+	/* the sidebar stays on the side while you read */
+	aside {
+		position: sticky;
+		inset-block-start: var(--size-lg);
+		align-self: start;
+		flex-basis: 16rem;
+
+		ol {
+			background-color: var(--color-now);
+		}
+
+		li {
+			background-color: var(--color-now);
+		}
+
+		a {
+			color: var(--color-now-ink);
+			border-radius: var(--size-xsm);
+		}
+
+		a:hover, a:focus-visible {
+			background-color: var(--color-now-segment);
+		}
+	}
+
+	/* the reading card fills the rest of the screen */
+	article {
+		flex-basis: 30rem;
+		flex-grow: 1;
+		max-inline-size: 100%;
+		font-size: calc(var(--base) * 1.125);
+		padding: calc(var(--base) * 3.5);
+	}
+
+	h1 {
+		font-size: calc(var(--base) * 5.25);
+	}
+
+	h2 {
+		font-size: calc(var(--base) * 2.25);
+	}
+
+	/* making it so the replies line up on a grid */
+	#how-design-works div {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
 	}
 }

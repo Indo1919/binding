@@ -24,10 +24,14 @@ a {
 	color: var(--color-win-title);
 }
 
+a:focus-visible {
+	outline: 0.0625rem dotted var(--black);
+}
+
 /* a gray frame around everything inside main communicating the visual design of a window */
 main {
 	background-color: var(--color-win-gray);
-	padding: 0.1875rem;
+	padding: 0.19rem;
 }
 
 /* title bar */
@@ -118,10 +122,10 @@ article {
 	}
 }
 
-/* quotes are in a small dialog box and with a title bar to keep the desing intentionally consistent */
+/* quotes are in a small dialog box and with a title bar to keep the design intentionally consistent */
 blockquote {
 	background-color: var(--color-win-gray);
-	padding: 0.1875rem;
+	padding: 0.19rem;
 	margin-block: var(--size-xlg);
 
 	&::before {
@@ -194,8 +198,8 @@ footer {
 	main {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.1875rem;
-		margin: var(--size-xlg);
+		gap: 0.19;
+		margin-block: var(--size-xlg);
 	}
 
 	.era, .menu {

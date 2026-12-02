@@ -35,6 +35,17 @@ section:nth-child(1) {
 		line-height: 0.95;
 		margin-block: 0;
 	}
+
+	div {
+		display: flex;
+		flex-direction: column;
+		gap: var(--size-md);
+	}
+
+	/* the pointer only shows on bigger screens */
+	svg {
+		display: none;
+	}
 }
 
 .intro {
@@ -224,7 +235,7 @@ section:nth-child(2) li:nth-child(3) {
 	}
 }
 
-/* Grey  button that turns navy on hover */
+/* Grey button that turns navy on hover */
 .read-interface {
 	a {
 		background-color: var(--color-win-gray);
@@ -239,7 +250,7 @@ section:nth-child(2) li:nth-child(3) {
 	}
 }
 
-/* Blue pill that tunrs dark on hover */
+/* Blue pill that turns dark on hover */
 .read-words {
 	a {
 		background-color: var(--color-now-blue);
@@ -294,18 +305,38 @@ footer {
 		gap: var(--size-xlg);
 	}
 
+	/* putting title on the left so the pointer goes on the right */
 	section:nth-child(1) {
-		gap: var(--size-lg);
-		padding-block: calc(var(--base) * 5);
+		flex-direction: row;
+		gap: var(--size-xlg);
+		padding-block-start: var(--size-xxlg);
+		padding-block-end: var(--size-lg);
 
+		div {
+			flex-basis: 60rem;
+			gap: var(--size-xxlg);
+		}
+
+		/* big and tight so the title is the header moment */
 		h1 {
-			font-size: calc(var(--base) * 7.5);
+			font-size: calc(var(--base) * 8.5);
+			line-height: 0.9;
+		}
+
+		/* pointer centered in the empty space */
+		svg {
+			display: block;
+			flex-grow: 1;
+			min-inline-size: 11.25rem;
+			max-block-size: 12rem;
+			margin-block: var(--size-xxlg);
 		}
 	}
 
 	.intro {
-		font-size: var(--size-lg);
+		font-size: var(--size-md);
 		line-height: 1.45;
+		max-inline-size: 72ch;
 	}
 
 	/* the three cards side by side */
