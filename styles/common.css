@@ -157,3 +157,9 @@ h2 {
 		flex-basis: 10rem;
 	}
 }
+
+@media (width > 1800px) {
+	:root {
+		--base: 1.25rem;
+	}
+}

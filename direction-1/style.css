@@ -274,9 +274,17 @@ footer {
 	}
 }
 
-/* for open Duo */
+/* for open Duo and wide screens */
 @media (width > 1300px) {
 	h1 {
 		font-size: calc(var(--base) * 10);
+	}
+}
+
+/* on big screens the windows sit in the middle,*/
+@media (width > 1800px) {
+	main {
+		grid-template-columns: minmax(12rem, 15rem) minmax(12rem, 80rem);
+		justify-content: center;
 	}
 }

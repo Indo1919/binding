@@ -268,3 +268,13 @@ footer {
 		font-size: var(--size-xxlg);
 	}
 }
+
+/* on big screens the windows sit in the middle,*/
+@media (width > 1800px) {
+	main {
+		max-inline-size: 84rem;
+
+		/* half the screen minus half the window so it centers calc(50% - 2rem) from the box model lesson. Different than direction 1 and 3 because here main is the window itself and justify-content does not work */
+		inset-inline-start: calc(50% - 42rem);
+	}
+}

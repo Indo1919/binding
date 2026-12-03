@@ -255,3 +255,14 @@ footer {
 		grid-template-columns: repeat(3, 1fr);
 	}
 }
+
+/* on big screens the windows sit in the middle,*/
+@media (width > 1800px) {
+	main {
+		justify-content: center;
+	}
+
+	article {
+		max-inline-size: 64rem;
+	}
+}
