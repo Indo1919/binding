@@ -1,4 +1,4 @@
-/*Idea is to represent an early desktop computer as the articles topics are around interfaces and designing for them. Designed to look like old system windows and old interface highlights with intent. Fonts chosen are made to communicate the screen voice and then IBM Plex Mono is used to made it easy to read while still communicating intent.*/
+/*Idea is to represent an early desktop computer as the articles topics are around interfaces and designing for them. Designed to look like old system windows and old interface highlights with intent. Fonts chosen are made to communicate the screen voice and then IBM Plex Mono is used to make it easy to read while still communicating intent.*/
 
 /* general doc setup */
 body {
@@ -41,7 +41,7 @@ main {
 /* black frame */
 aside, article {
 	background-color: var(--black);
-	padding: 0.19rem;
+	padding: var(--frame);
 }
 
 /* title bar */
@@ -53,7 +53,7 @@ aside, article {
 	line-height: 1.4;
 	text-align: center;
 	margin-block: 0;
-	padding-block: 0.25rem;
+	padding-block: var(--size-xxsm);
 	padding-inline: var(--size-sm);
 }
 
@@ -91,6 +91,7 @@ article {
 	font-size: var(--size-sm);
 	line-height: 1.65;
 
+	/* light gray page inside the black frame */
 	div {
 		background-color: var(--color-bar);
 		padding-inline: var(--size-sm);
@@ -133,7 +134,7 @@ h2 {
 	font-weight: 400;
 	line-height: 1.2;
 	margin-block: var(--size-lg);
-	padding-block: 0.25rem;
+	padding-block: var(--size-xxsm);
 	padding-inline: var(--size-sm);
 }
 
@@ -157,7 +158,7 @@ h3 {
 		font-family: var(--font-screens);
 		font-size: var(--size-md);
 		line-height: 1;
-		margin-block: 0.25rem;
+		margin-block: var(--size-xxsm);
 	}
 }
 
@@ -181,7 +182,7 @@ footer {
 		background-color: var(--black);
 		border-radius: var(--size-xsm);
 		color: var(--white);
-		padding-block: 0.25rem;
+		padding-block: var(--size-xxsm);
 		padding-inline: var(--size-md);
 	}
 
@@ -193,11 +194,6 @@ footer {
 
 /* for bigger screens: two windows side by side */
 @media (width > 800px) {
-	header {
-		flex-direction: row;
-		gap: var(--size-lg);
-	}
-
 	main, footer {
 		padding-inline: var(--size-xlg);
 	}
@@ -211,12 +207,13 @@ footer {
 	aside {
 		position: sticky;
 		inset-block-start: var(--size-lg);
-		align-self: start;
+		align-self: start; /* as tall as the list so it can stick */
 	}
 
 	/* the reading window fills the rest of the screen, instead of the 65ch limit */
 	article {
-		max-inline-size: 100%;
+		max-inline-size: 100%; /* undoes the 65ch from common so the window fills */
+		font-size: calc(var(--base) * 1.125);
 
 		div {
 			padding-inline: var(--size-xlg);
@@ -225,6 +222,7 @@ footer {
 	}
 
 	section {
+		/* again here so the article padding above does not double up inside sections */
 		div {
 			padding-inline: 0;
 			padding-block-end: 0;
@@ -232,7 +230,7 @@ footer {
 	}
 
 	h1 {
-		font-size: calc(var(--base) * 8);
+		font-size: calc(var(--base) * 6);
 		padding-block-start: var(--size-xlg);
 	}
 
@@ -241,10 +239,10 @@ footer {
 	}
 }
 
-/* for wide screens: the reading window becomes a page spread. The opening paragraphs run large across the top, and each chapter's title sits in its own column beside the text and stays in view while you read it. */
+/* chapter titles get their own column and stay while you read */
 @media (width > 1100px) {
 	h1 {
-		font-size: calc(var(--base) * 10);
+		font-size: calc(var(--base) * 8);
 	}
 
 	/* the opening paragraphs, set larger like the start of a magazine article */
@@ -260,9 +258,9 @@ footer {
 		gap: var(--size-xlg);
 		padding-block-start: var(--size-xxlg);
 
-		/* the line length from the Box Model lesson */
+		/* makes lines a comfortable length based on the feedback given from Spread project */
 		p, ul, blockquote {
-			max-inline-size: 80ch;
+			max-inline-size: 65ch;
 		}
 	}
 
@@ -270,5 +268,12 @@ footer {
 		align-self: start;
 		inset-block-start: var(--size-lg);
 		margin-block: 0;
+	}
+}
+
+/* for open Duo */
+@media (width > 1300px) {
+	h1 {
+		font-size: calc(var(--base) * 10);
 	}
 }

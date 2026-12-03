@@ -11,53 +11,55 @@
 		</style>
 	</head>
 
-	<body>
-		<header>
-			<p class="site-title">Binding</p>
-			<nav>
-				<a href="../">Contents</a>
-				<a href="../direction-1/">01 What Screens Want</a>
-				<a href="../direction-2/">02 Interface Writing</a>
-				<a href="../direction-3/">03 Words as Material</a>
+<body>
+	<header>
+		<p class="site-title"><img src="floppy.png" alt="A floppy disk, the save icon." width="24" height="24"> Binding</p>
+		<nav>
+			<a href="../">Contents</a>
+			<a href="../direction-1/">01 What Screens Want</a>
+			<a href="../direction-2/">02 Interface Writing</a>
+			<a href="../direction-3/">03 Words as Material</a>
+		</nav>
+	</header>
+
+	<!-- the whole page is one 2000s window -->
+<main>
+	<p class="era">02 / The 2000s web</p>
+
+	<p class="menu">File Edit View Help</p>
+
+	<!-- styled like the left side of a 2000s ui window -->
+	<aside>
+		<nav>
+		<ol>
+			<li><a href="#interface-writing">Interface writing</a></li>
+
+			<li><a href="#tips">Tips</a>
+		<ol>
+			<li><a href="#start-with-questions">Start with questions</a></li>
+			<li><a href="#be-a-good-tour-guide">Be a good tour guide</a></li>
+			<li><a href="#turn-your-chair">Turn your chair</a></li>
+			<li><a href="#show-you-care">Show you care</a></li>
+			<li><a href="#write-iteratively">Write iteratively</a></li>
+		</ol>
+
+		</li>
+
+		<li>
+		<a href="#further-reading">Further Reading</a>
+		</li>
+
+		</ol>
 			</nav>
-		</header>
+	</aside>
 
-	<main>
-		<p class="era">02 / The 2000s web</p>
-		<p class="menu">File Edit View Help</p>
+<article>
+		<h1>Interface Writing: Code for Humans</h1>
 
-		<!-- styled like the left side of a 2000s ui window -->
-		<aside>
-			<nav>
-			<ol>
-				<li><a href="#interface-writing">Interface writing</a></li>
-				<li><a href="#tips">Tips</a>
-			<ol>
-				<li><a href="#start-with-questions">Start with questions</a></li>
-				<li><a href="#be-a-good-tour-guide">Be a good tour guide</a></li>
-				<li><a href="#turn-your-chair">Turn your chair</a></li>
-				<li><a href="#show-you-care">Show you care</a></li>
-				<li><a href="#write-iteratively">Write iteratively</a></li>
-			</ol>
+	<!-- p because this is a line of text, not a container like section or div -->
+	<p class="info"><time>August 2, 2014</time></p>
 
-			</li>
-
-			<li>
-				<a href="#further-reading">Further Reading</a>
-			</li>
-
-			</ol>
-			</nav>
-		</aside>
-
-	<article>
-
-			<h1>Interface Writing: Code for Humans</h1>
-
-			<!-- p because this is a line of text, not a container like section or div -->
-			<p class="info"><time>August 2, 2014</time></p>
-
-			<p class="info">By Nicole Fenton</p>
+	<p class="info">By Nicole Fenton</p>
 
 		<p>I gave this talk at Burlington Ruby Conference in Vermont and Blend Conference in Charlotte, North Carolina.</p>
 
@@ -66,23 +68,18 @@
 		<p>Walk. Don’t walk.</p>
 
 	<p class="image-description">Man is standing about to cross a crosswalk in San Francisco with a bus on the other side of the street</p>
-
-		<p>Follow me please. Stop. Hang on. Please stand clear.</p>
+			<p>Follow me please. Stop. Hang on. Please stand clear.</p>
 
 	<p class="image-description">A closed storefront with steel coverings on the windows</p>
-
 		<p>Fasten your seatbelt. Read this.</p>
 
 	<p class="image-description">A button with the words press button on it</p>
-
 		<p>Do this.</p>
 
 	<p class="image-description">A note about billing</p>
-
 		<p>Take this. Buy this. Find us on Facebook. Please enter your name.</p>
 
 	<p class="image-description">A sign made out of cardboard offering free vinyl</p>
-
 		<p>You get the idea. So bossy.</p>
 
 		<p>Think about the app you’re building right now.</p>
@@ -94,22 +91,22 @@
 
 	<p class="image-description">A bridge with a person walking on the sidewalk portion of it</p>
 
-<section id="interface-writing">
+	<section id="interface-writing">
 		<h2>Interface writing</h2>
 
-			<ul>
-				<li>buttons</li>
-				<li>notifications</li>
-				<li>errors and alerts</li>
-				<li>forms</li>
-				<li>in-app disclosures</li>
-				<li>links</li>
-				<li>navigation</li>
-				<li>product tours</li>
-				<li>setting names</li>
-				<li>tooltips</li>
-				<li>transactional emails</li>
-			</ul>
+		<ul>
+			<li>buttons</li>
+			<li>notifications</li>
+			<li>errors and alerts</li>
+			<li>forms</li>
+			<li>in-app disclosures</li>
+			<li>links</li>
+			<li>navigation</li>
+			<li>product tours</li>
+			<li>setting names</li>
+			<li>tooltips</li>
+			<li>transactional emails</li>
+		</ul>
 
 		<p>From navigation links and buttons to product tours, forms, and error messages—every string in your database is an instruction. These are your signposts, and they grab your reader’s attention.</p>
 
@@ -122,7 +119,6 @@
 		<p>Let me tell you a story. This is my dad. He’s a test engineer. He works on semiconductors and develops tests for parts and batteries. So growing up, we always had computers around the house and the latest in PC technology.</p>
 
 	<p class="image-description">A photo of Nicole's dad sitting in front of a old computer</p>
-
 		<p>We used to have this program called Dr. Sbaitso, which you may have heard of. It was a computerized psychologist slash artificial intelligence program designed to show off sound cards, but I thought it was a game and used to play with it for hours.</p>
 
 		<p>This is what it looked like. A typical, boring DOS interface.</p>
@@ -151,7 +147,9 @@
 
 		<p>In his essay <cite><a href="https://medium.com/weird-future/we-have-always-coded-2acc5ba75929">We Have Always Coded</a></cite>, Tim Maly says:</p>
 
-		<blockquote><p>It is no coincidence that many women have compared weaving code to instructing a child. With both kids and computers, you must carefully think through what you want them to do, and then carefully phrase your commands.</p></blockquote>
+		<blockquote>
+			<p>It is no coincidence that many women have compared weaving code to instructing a child. With both kids and computers, you must carefully think through what you want them to do, and then carefully phrase your commands.</p>
+		</blockquote>
 
 		<p>From a high level, these are my goals when I’m writing strings:</p>
 
@@ -170,20 +168,20 @@
 
 		<p>Here are some examples of things you might be asking:</p>
 
-			<ul>
-				<li>How can we help you?</li>
-				<li>What are you interested in?</li>
-				<li>What do you think of this product?</li>
-				<li>Do you need this in a hurry?</li>
-				<li>Where do you live?</li>
-				<li>Are you married or not?</li>
-				<li>Where are you right now?</li>
-				<li>How did you hear about us?</li>
-				<li>Are you planning to go to this event?</li>
-				<li>Are you willing to pay for this?</li>
-				<li>Is it okay if we share this information?</li>
-				<li>What do you think about when you are alone?</li>
-			</ul>
+		<ul>
+			<li>How can we help you?</li>
+			<li>What are you interested in?</li>
+			<li>What do you think of this product?</li>
+			<li>Do you need this in a hurry?</li>
+			<li>Where do you live?</li>
+			<li>Are you married or not?</li>
+			<li>Where are you right now?</li>
+			<li>How did you hear about us?</li>
+			<li>Are you planning to go to this event?</li>
+			<li>Are you willing to pay for this?</li>
+			<li>Is it okay if we share this information?</li>
+			<li>What do you think about when you are alone?</li>
+		</ul>
 
 		<p>You probably wouldn’t ask a complete stranger these things without a conversation or consent.</p>
 
@@ -196,13 +194,13 @@
 		<h2>Tips</h2>
 
 		<!--In ordered list because the list is numbered-->
-			<ol>
-				<li><a href="#start-with-questions">Start with questions.</a></li>
-				<li><a href="#be-a-good-tour-guide">Be a good tour guide.</a></li>
-				<li><a href="#turn-your-chair">Turn your chair.</a></li>
-				<li><a href="#show-you-care">Show you care.</a></li>
-				<li><a href="#write-iteratively">Write iteratively.</a></li>
-			</ol>
+		<ol>
+			<li><a href="#start-with-questions">Start with questions.</a></li>
+			<li><a href="#be-a-good-tour-guide">Be a good tour guide.</a></li>
+			<li><a href="#turn-your-chair">Turn your chair.</a></li>
+			<li><a href="#show-you-care">Show you care.</a></li>
+			<li><a href="#write-iteratively">Write iteratively.</a></li>
+		</ol>
 
 	<section>
 
@@ -316,7 +314,9 @@
 
 		<p>As Paul Ford says in <cite><a href="https://web.archive.org/web/20130901000000*/https://contentsmagazine.com/articles/10-timeframes/">10 Timeframes</a></cite>:</p>
 
-		<blockquote><p>The only unit of time that matters is heartbeats. The time you spend is not your own.</p></blockquote>
+		<blockquote>
+			<p>The only unit of time that matters is heartbeats. The time you spend is not your own.</p>
+		</blockquote>
 
 	</section>
 
@@ -359,7 +359,7 @@
 		<h2>Further Reading</h2>
 
 		<ul>
-			<li><a href="https://nicelysaid.co">Nicely Said</a></li>
+			<li><cite><a href="https://nicelysaid.co">Nicely Said</a></cite></li>
 			<li><a href="https://gist.github.com/nicoleslaw/2155621">Tiny Content Framework</a></li>
 			<li><a href="https://www.nicolefenton.com/writing-for-beginners">Writing for Beginners</a></li>
 			<li><a href="https://www.swellcontent.com/2012/02/baby-steps-to-better-product-content/">Baby Steps to Better Product Content</a></li>

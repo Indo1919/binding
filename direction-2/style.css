@@ -9,7 +9,7 @@ body {
 
 /* the top bar: gray, intentionally relating to 2000s ui */
 header {
-	background-color: var(--color-win-gray);
+	background-color: var(--color-win-surface);
 }
 
 .site-title {
@@ -30,8 +30,8 @@ a:focus-visible {
 
 /* a gray frame around everything inside main communicating the visual design of a window */
 main {
-	background-color: var(--color-win-gray);
-	padding: 0.19rem;
+	background-color: var(--color-win-surface);
+	padding: var(--frame);
 }
 
 /* title bar */
@@ -40,7 +40,7 @@ main {
 	color: var(--white);
 	font-weight: 700;
 	margin-block: 0;
-	padding-block: 0.25rem;
+	padding-block: var(--size-xxsm);
 	padding-inline: var(--size-sm);
 }
 
@@ -48,7 +48,7 @@ main {
 .menu {
 	font-size: calc(var(--base) * 0.875);
 	margin-block: 0;
-	padding-block: 0.25rem;
+	padding-block: var(--size-xxsm);
 	padding-inline: var(--size-sm);
 }
 
@@ -62,6 +62,13 @@ article {
 	background-color: var(--white);
 	padding-inline: var(--size-sm);
 	padding-block-end: var(--size-xlg);
+
+	/* light gray box like a list */
+	ul, ol {
+		background-color: var(--color-bar);
+		padding-block: var(--size-sm);
+		padding-inline: var(--size-lg);
+	}
 }
 
 h1, h2, h3 {
@@ -86,10 +93,10 @@ section {
 }
 
 h2 {
-	background-color: var(--color-win-gray);
+	background-color: var(--color-win-surface);
 	color: var(--black);
 	font-size: var(--size-md);
-	padding-block: 0.25rem;
+	padding-block: var(--size-xxsm);
 	padding-inline: var(--size-sm);
 }
 
@@ -99,18 +106,9 @@ h3 {
 	padding-block-start: var(--size-md);
 }
 
-/* light gray box like a list inside a 2000s window */
-article {
-	ul, ol {
-		background-color: var(--color-bar);
-		padding-block: var(--size-sm);
-		padding-inline: var(--size-lg);
-	}
-}
-
 /* before (from the CSS lesson's nesting example) adds the word "Image" at the start of every description box, on its own line and in bold */
 .image-description {
-	background-color: var(--color-win-gray);
+	background-color: var(--color-win-surface);
 	font-size: var(--size-sm);
 	padding: var(--size-sm);
 	margin-block: var(--size-md);
@@ -124,8 +122,8 @@ article {
 
 /* quotes are in a small dialog box and with a title bar to keep the design intentionally consistent */
 blockquote {
-	background-color: var(--color-win-gray);
-	padding: 0.19rem;
+	background-color: var(--color-win-surface);
+	padding: var(--frame);
 	margin-block: var(--size-xlg);
 
 	&::before {
@@ -134,7 +132,7 @@ blockquote {
 		background-color: var(--color-win-title);
 		color: var(--white);
 		font-weight: 700;
-		padding-block: 0.25rem;
+		padding-block: var(--size-xxsm);
 		padding-inline: var(--size-sm);
 	}
 
@@ -151,14 +149,14 @@ footer {
 	inset-block-end: 0;
 	display: flex;
 	gap: var(--size-xsm);
-	background-color: var(--color-win-gray);
+	background-color: var(--color-win-surface);
 	font-weight: 700;
 	padding-block: var(--size-xsm);
 
 	a {
 		background-color: var(--color-bar);
 		color: var(--black);
-		padding-block: 0.25rem;
+		padding-block: var(--size-xxsm);
 		padding-inline: var(--size-md);
 	}
 
@@ -177,29 +175,29 @@ footer {
 
 	li {
 		display: block;
-		background-color: var(--color-win-gray);
+		background-color: var(--color-win-surface);
 		font-weight: 700;
-		padding-block: 0.25rem;
+		padding-block: var(--size-xxsm);
 		padding-inline: var(--size-md);
 	}
 }
 
 /* for bigger screens */
 @media (width > 800px) {
-	header {
-		flex-direction: row;
-		gap: var(--size-lg);
-	}
-
-	header, footer {
+	footer {
 		padding-inline: var(--size-xlg);
 	}
 
 	main {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.19;
+		gap: var(--frame);
 		margin-block: var(--size-xlg);
+
+		/* pushes the window in so the teal shows on both sides */
+		position: relative;
+		inset-inline-start: var(--size-xlg);
+		max-inline-size: calc(100% - var(--size-xlg) * 2);
 	}
 
 	.era, .menu {
@@ -233,7 +231,7 @@ footer {
 		a {
 			display: block;
 			color: var(--black);
-			padding-block: 0.25rem;
+			padding-block: var(--size-xxsm);
 			padding-inline: var(--size-xsm);
 		}
 
@@ -241,13 +239,17 @@ footer {
 			background-color: var(--color-win-title);
 			color: var(--white);
 		}
+		
+		p {
+			max-inline-size: 65ch;
+		}
 	}
 
 	/* the document fills the rest of the window */
 	article {
 		flex-basis: 30rem;
 		flex-grow: 1;
-		max-inline-size: 100%;
+		max-inline-size: 100%; /* undoes the 65ch from common so the window fills */
 		font-size: calc(var(--base) * 1.125);
 		padding-inline: var(--size-xlg);
 		padding-block-end: calc(var(--base) * 4);
@@ -257,6 +259,11 @@ footer {
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
 			column-gap: var(--size-xlg);
+		}
+
+		/* keeps lines a comfortable length */
+		p {
+			max-inline-size: 65ch;
 		}
 	}
 

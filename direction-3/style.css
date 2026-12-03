@@ -19,16 +19,12 @@ nav {
 	font-weight: 500;
 }
 
-header nav a {
-	padding-block: 0.63rem;
-}
-
 a {
 	color: var(--color-now-ink);
 }
 
 a:focus-visible {
-	outline: 0.1875rem solid var(--color-now-blue);
+	outline: var(--frame) solid var(--color-now-accent);
 	border-radius: var(--size-xsm);
 }
 
@@ -68,13 +64,12 @@ aside {
 
 	li {
 		display: block;
-		background-color: var(--white);
 	}
 
 	a {
 		display: block;
-		color: var(--color-now-blue);
-		padding-block: 0.63rem;
+		color: var(--color-now-accent);
+		padding-block: var(--size-xsm);
 		padding-inline: var(--size-sm);
 	}
 
@@ -89,7 +84,7 @@ article {
 	padding: var(--size-md);
 
 	a {
-		color: var(--color-now-blue);
+		color: var(--color-now-accent);
 	}
 }
 
@@ -103,7 +98,7 @@ article {
 }
 
 h1 {
-	font-size: calc(var(--base) * 2.75);
+	font-size: var(--size-xxlg);
 	font-weight: 700;
 	line-height: 1.05;
 	margin-block: var(--size-md);
@@ -143,16 +138,18 @@ blockquote {
 	margin-block: var(--size-lg);
 }
 
-/* set up this way using hashtag so only the replies inside this div get the bubble style, not every quote */
-#how-design-works div {
+/* # to target this id to only set the bubble look for this */
+#how-design-works ul {
 	display: flex;
 	flex-direction: column;
 	gap: var(--size-md);
 	margin-block: var(--size-lg);
-}
+	padding-inline: 0;
 
-figure {
-	margin-block: 0;
+	/* a plain block, so the list has no bullets */
+	li {
+		display: block;
+	}
 
 	blockquote {
 		background-color: var(--color-now-segment);
@@ -161,15 +158,16 @@ figure {
 	}
 }
 
-/* the name under each bubble, small and gray */
-figcaption {
+/* the name under each bubble */
+.reply-name {
 	color: var(--color-now-quiet);
 	font-size: calc(var(--base) * 0.875);
+	margin-block: 0;
 	padding-block-start: var(--size-xsm);
 	padding-inline: var(--size-md);
 }
 
-/* Again here to target with hashtag */
+/* Again here to target with hashtag making the small gray pills */
 #quiz ul {
 	display: flex;
 	flex-wrap: wrap;
@@ -181,7 +179,7 @@ figcaption {
 		background-color: var(--color-now-segment);
 		border-radius: var(--size-lg);
 		font-size: var(--size-sm);
-		padding-block: 0.25rem;
+		padding-block: var(--size-xxsm);
 		padding-inline: var(--size-sm);
 	}
 }
@@ -192,19 +190,14 @@ footer {
 	font-weight: 500;
 
 	a {
-		color: var(--color-now-blue);
-		padding-block: 0.63;
+		color: var(--color-now-accent);
+		padding-block: var(--size-xsm);
 	}
 }
 
 /* for bigger screens: a sidebar on the left like a Mac app */
 @media (width > 800px) {
-	header {
-		flex-direction: row;
-		gap: var(--size-lg);
-	}
-
-	header, main, footer {
+	main, footer {
 		padding-inline: var(--size-xlg);
 	}
 
@@ -224,10 +217,6 @@ footer {
 			background-color: var(--color-now);
 		}
 
-		li {
-			background-color: var(--color-now);
-		}
-
 		a {
 			color: var(--color-now-ink);
 			border-radius: var(--size-xsm);
@@ -242,7 +231,7 @@ footer {
 	article {
 		flex-basis: 30rem;
 		flex-grow: 1;
-		max-inline-size: 100%;
+		max-inline-size: 100%; /* undoes the 65ch from common so the window fills */
 		font-size: calc(var(--base) * 1.125);
 		padding: calc(var(--base) * 3.5);
 	}
@@ -256,7 +245,7 @@ footer {
 	}
 
 	/* making it so the replies line up on a grid */
-	#how-design-works div {
+	#how-design-works ul {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 	}

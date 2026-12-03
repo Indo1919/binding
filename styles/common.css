@@ -2,6 +2,9 @@
 :root {
 	--base: 1rem;
 
+	--frame: calc(var(--base) * 0.1875);
+
+	--size-xxsm: calc(var(--base) * 0.25);
 	--size-xsm: calc(var(--base) * 0.75);
 	--size-sm: var(--base);
 	--size-md: calc(var(--base) * 1.25);
@@ -21,22 +24,18 @@
 	--white: #ffffff;
 
 	/* 2000s web */
-	--color-web: #ebeff4;
-	--color-web-blue: #254d83;
-	--color-web-light: #e4ecf6;
-	--color-web-text: #242d39;
 	--color-web-quiet: #5c6571;
 
 	/* 2000s operating system colors */
-	--color-win-gray: #c0c0c0;
+	--color-win-surface: #c0c0c0; /*based on feedback not to name variable by color*/
 	--color-win-title: #000080;
 	--color-win-desk: #008080;
 
 	/* now */
 	--color-now: #d2d2d7;
 	--color-now-ink: #1d1d1f;
-	--color-now-quiet: #3c3c43; /* darker by default, for high contrast */
-	--color-now-blue: #0071e3;
+	--color-now-quiet: #3c3c43; /* darker for high contrast */
+	--color-now-accent: #0071e3; /*based on spread feedback*/
 	--color-now-segment: #c4c4ca;
 }
 
@@ -64,11 +63,21 @@ header {
 	padding-inline: var(--size-sm);
 }
 
+/* floppy disk image and Binding sit on one line centered between each other */
 .site-title {
+	display: flex;
+	align-items: center;
+	gap: var(--size-xsm);
 	font-weight: 700;
 	margin-block: 0;
 }
 
+/* makes the floppy image small */
+.site-title img {
+	inline-size: var(--size-lg);
+}
+
+/* links wrap to a new line when they don't fit */
 nav {
 	display: flex;
 	flex-wrap: wrap;
@@ -85,7 +94,7 @@ a:focus-visible {
 	outline: 0.125rem dotted var(--color-now-ink);
 }
 
-/*Links fade into their hover color when reduced motion is not on*/
+/* links fade into their hover color when reduced motion is not on */
 @media (prefers-reduced-motion: no-preference) {
 	a {
 		transition: background-color 0.2s linear, color 0.2s linear;
@@ -97,7 +106,7 @@ main, footer {
 	padding-inline: var(--size-xsm);
 }
 
-/* Auto breaks long words */
+/* keeps lines short and breaks long words with a hyphen */
 article {
 	max-inline-size: 65ch;
 	hyphens: auto;
@@ -109,6 +118,7 @@ p {
 	text-wrap: pretty;
 }
 
+/* evens out lines in titles */
 h1, h2, h3 {
 	text-wrap: balance;
 }
@@ -124,3 +134,18 @@ h2 {
 	font-size: var(--size-md);
 }
 
+/* for bigger screens */
+@media (width > 800px) {
+	header {
+		/* title and nav put on one line */
+		flex-direction: row;
+		align-items: center;
+		gap: var(--size-xlg);
+		padding-inline: var(--size-xlg);
+	}
+
+	/* so the nav always starts in the same spot */
+	.site-title {
+		flex-basis: 10rem;
+	}
+}

@@ -15,19 +15,21 @@
 
 	</head>
 
-	<body>
-		<header>
-			<p class="site-title">Binding</p>
-			<nav>
-			<a href="../">Contents</a>
-			<a href="../direction-1/">01 What Screens Want</a>
-			<a href="../direction-2/">02 Interface Writing</a>
-			<a href="../direction-3/">03 Words as Material</a>
-			</nav>
-		</header>
+<body>
+	<header>
+		<p class="site-title"><img src="floppy.png" alt="A floppy disk, the save icon." width="24" height="24"> Binding</p>
+
+		<nav>
+		<a href="../">Contents</a>
+		<a href="../direction-1/">01 What Screens Want</a>
+		<a href="../direction-2/">02 Interface Writing</a>
+		<a href="../direction-3/">03 Words as Material</a>
+		</nav>
+	</header>
 
 <main>
 
+	<!-- sidebar list like a Mac app -->
 	<aside>
 		<p class="list-title">On this page</p>
 
@@ -55,12 +57,13 @@
 
 			<p class="info">By Nicole Fenton</p>
 
-
 		<p>I gave this talk at RISD in Providence and UXLx in Lisbon. Thanks to Tim Maly and Bruno Figueiredo for inviting me to speak, and to Allen Tan, Tina Lee, and Max Fenton for their thoughtful feedback on drafts.</p>
 
 		<p>I want to start with a quote from writer, activist, and teacher, Thich Nhat Hanh. In <cite>Being Peace</cite>, he writes:</p>
 
-		<blockquote><p>If you are a poet, you will see clearly that there is a cloud floating in every sheet of paper. Without a cloud, there will be no rain; without rain, the trees cannot grow; and without trees, we cannot make paper. The cloud is essential for the paper to exist.</p></blockquote>
+		<blockquote>
+			<p>If you are a poet, you will see clearly that there is a cloud floating in every sheet of paper. Without a cloud, there will be no rain; without rain, the trees cannot grow; and without trees, we cannot make paper. The cloud is essential for the paper to exist.</p>
+		</blockquote>
 
 		<p>Thich Nhat Hanh calls this concept <em>interbeing</em>. He goes on to say that the sun is also in the sheet of paper; and the lumberjack who cut down the tree; and his parents; and the wheat that made his morning bread; and so on. All of these things make it possible for the paper to exist.</p>
 
@@ -73,38 +76,56 @@
 
 		<p>When I started writing this talk, I asked my designer friends on Twitter to answer this question: <em>What’s the number one thing that sabotages projects for you?</em> Here are a few of their answers:</p>
 
-	<div>
-		<!-- figure because each reply is its own standalone quote the text points to, and figcaption because it is the caption to the figure -->
-		<figure>
-			<blockquote><p>a lack of clear understanding between myself and clients, which basically comes down to communication.</p></blockquote>
-			<figcaption>Ian Marquette <a href="https://twitter.com/ianmarquette/status/575647978725093376">(@ianmarquette)</a></figcaption>
-		</figure>
+	<!-- list because these are a few of the answers she got. The links go to X posts that no longer exist, same as the original -->
+	<ul>
+		<li>
+			<blockquote>
+				<p>a lack of clear understanding between myself and clients, which basically comes down to communication.</p>
+			</blockquote>
 
-		<figure>
-			<blockquote><p>difference in expectations / poor communication</p></blockquote>
-			<figcaption>Mark Forscher <a href="https://twitter.com/garbnzgh/status/575669037352493057">(@garbnzgh)</a></figcaption>
-		</figure>
+			<p class="reply-name">Ian Marquette <a href="https://twitter.com/ianmarquette/status/575647978725093376">(@ianmarquette)</a></p>
+		</li>
 
-		<figure>
-			<blockquote><p>feedback from 18794387294 different people</p></blockquote>
-			<figcaption>Zak Greene <a href="https://twitter.com/zearl/status/575670392725114881">(@zearl)</a></figcaption>
-		</figure>
+		<li>
+			<blockquote>
+				<p>difference in expectations / poor communication</p>
+			</blockquote>
 
-		<figure>
-			<blockquote><p>Miscommunication. Handoffs to silos. Whatever the opposite of collaboration is.</p></blockquote>
-			<figcaption>Matt Felten <a href="https://twitter.com/mattfelten/status/575681220027142145">(@mattfelten)</a></figcaption>
-		</figure>
+			<p class="reply-name">Mark Forscher <a href="https://twitter.com/garbnzgh/status/575669037352493057">(@garbnzgh)</a></p>
+		</li>
 
-		<figure>
-			<blockquote><p>lack of extroverted thinking. One step at a time.</p></blockquote>
-			<figcaption>Jonathan Myers <a href="https://twitter.com/jnthnmyrs/status/575663430067093504">(@jnthnmyrs)</a></figcaption>
-		</figure>
+		<li>
+			<blockquote>
+				<p>feedback from 18794387294 different people</p>
+			</blockquote>
 
-		<figure>
-			<blockquote><p>Same as life really… lack of clarity around intent.</p></blockquote>
-			<figcaption>Davin Risk <a href="https://twitter.com/davin/status/575655021678759937">(@davin)</a></figcaption>
-		</figure>
-	</div>
+			<p class="reply-name">Zak Greene <a href="https://twitter.com/zearl/status/575670392725114881">(@zearl)</a></p>
+		</li>
+
+		<li>
+			<blockquote>
+				<p>Miscommunication. Handoffs to silos. Whatever the opposite of collaboration is.</p>
+			</blockquote>
+
+			<p class="reply-name">Matt Felten <a href="https://twitter.com/mattfelten/status/575681220027142145">(@mattfelten)</a></p>
+		</li>
+
+		<li>
+			<blockquote>
+				<p>lack of extroverted thinking. One step at a time.</p>
+			</blockquote>
+
+			<p class="reply-name">Jonathan Myers <a href="https://twitter.com/jnthnmyrs/status/575663430067093504">(@jnthnmyrs)</a></p>
+		</li>
+
+		<li>
+			<blockquote>
+				<p>Same as life really… lack of clarity around intent.</p>
+			</blockquote>
+
+			<p class="reply-name">Davin Risk <a href="https://twitter.com/davin/status/575655021678759937">(@davin)</a></p>
+		</li>
+	</ul>
 
 		<p>These problems boil down to one thing: communication. Sharing ideas with other people. Working through decisions together to make something new. We’re here to make meaningful changes in the world, but we can’t do that if we don’t understand each other. We can’t ignore people or work around them.</p>
 
@@ -145,7 +166,9 @@
 
 		<p>Earlier this year, Matt Jones gave a talk at Interaction15 about his experience running BERG and directing interaction design at Google’s Creative Lab. He said:</p>
 
-		<blockquote><p>[Writers] are the fastest designers in the world. They’re amazing at boiling down incredibly abstract concepts into tiny packets of cognition, or language.</p></blockquote>
+		<blockquote>
+			<p>[Writers] are the fastest designers in the world. They’re amazing at boiling down incredibly abstract concepts into tiny packets of cognition, or language.</p>
+		</blockquote>
 
 		<p>Going back to Thich Nhat Hanh, I believe that writing is part of every design. If you can clearly define what you’re making and articulate its value, the steps to bring it out into the world will go much faster. It’s easy to put pixels together when you’ve already made decisions. And since we work across systems and borders, there’s no better way to articulate design than with writing.</p>
 
@@ -179,13 +202,17 @@
 
 		<p>Words shape our ideas, how we see the world, and how we relate to one another. As design teacher and researcher <a href="https://designculturelab.org/2012/03/01/more-thoughts-on-writing-and-making/">Anne Galloway</a> says:</p>
 
-		<blockquote><p>Language doesn’t just make things—it assembles, cobbles together, entire worlds and all the relations within.</p></blockquote>
+		<blockquote>
+			<p>Language doesn’t just make things—it assembles, cobbles together, entire worlds and all the relations within.</p>
+		</blockquote>
 
 		<p>Language makes it possible for us to navigate places and relationships; to express needs and requirements; to name and categorize things; and to understand our place in the universe.</p>
 
 		<p>Last year, I had the pleasure of editing Abby Covert’s marvelous book about information architecture, <cite><a href="https://abbytheia.com/makesense/">How to Make Sense of Any Mess</a></cite>. In it, she says:</p>
 
-		<blockquote><p>Language is the material of intent... Language is how we tell other people what we want, what we expect of them, and what we hope to accomplish together. Without language, we can’t collaborate.</p></blockquote>
+		<blockquote>
+			<p>Language is the material of intent... Language is how we tell other people what we want, what we expect of them, and what we hope to accomplish together. Without language, we can’t collaborate.</p>
+		</blockquote>
 
 		<p>Without words, we wouldn’t be able to plan or effect change.</p>
 
@@ -259,6 +286,7 @@
 
 		<blockquote>
 			<p>Hi Jane,</p>
+
 			<p>I’m working on a collection of stories from writers who’ve been through XXXXXX. I came across your piece in <cite>The Rumpus</cite> and wondered if you’d be interested in contributing to the project. . .</p>
 		</blockquote>
 
@@ -378,8 +406,6 @@
 
 		<p>Another one of my favorite tricks is to record myself or use speech-to-text to transcribe my words. I write down a few questions I want to answer. Who are my main audiences and what do they need to know? This could be for a pitch or a marketing meeting, anything really. Grab a pair of headphones and a recording device. Walk around and interview yourself. Pick someone specific to talk to, and imagine they’re asking you those questions. It feels a little silly at first, but afterwards, you can print it out and highlight the phrases that are interesting or useful for what you’re making. Cut it up and scrap the rest. I use this trick a lot to write outlines for essays and conference talks.</p>
 
-
-	<div>
 		<p>To summarize, these are some of the ways I use words as material in the design process:</p>
 
 			<ul>
@@ -392,15 +418,15 @@
 				<li>Cut it up or reverse outline it</li>
 			</ul>
 
-	</div>
-
 		<p>You can use these right now, and you’ll find more that work for you.</p>
 
 		<p>I want to close with an excerpt from an interview in <cite>The Believer</cite> with <a href="https://www.believermag.com/issues/200311/?read=interview_wallace">David Foster Wallace</a>. He’s talking about the gap between ordinary citizens and people who work in specialized roles. He says:</p>
 
-			<blockquote><p>Think of the thrill of finding a smart, competent IT technician who can also explain what she’s doing in such a way that you feel like you understand what went wrong with your computer and how you might even fix the problem yourself if it comes up again. Or an oncologist who can communicate clearly and humanly with you and your wife about what the available treatments for her stage-two neoplasm are, and about how the different treatments actually work, and exactly what the plusses and minuses of each one are.</p>
+		<blockquote>
+			<p>Think of the thrill of finding a smart, competent IT technician who can also explain what she’s doing in such a way that you feel like you understand what went wrong with your computer and how you might even fix the problem yourself if it comes up again. Or an oncologist who can communicate clearly and humanly with you and your wife about what the available treatments for her stage-two neoplasm are, and about how the different treatments actually work, and exactly what the plusses and minuses of each one are.</p>
 
-			<p>If you’re like me, you practically drop and hug the ankles of technical specialists like this, when you find them. As of now, of course, they’re rare. What they have is a particular kind of genius that’s not really part of their specific area of expertise as such areas are usually defined and taught. There’s not really even a good univocal word for this kind of genius—which might be significant. Maybe there should be a word; maybe being able to communicate with people outside one’s area of expertise should be taught, and talked about, and considered as a requirement for genuine expertise.</p></blockquote>
+			<p>If you’re like me, you practically drop and hug the ankles of technical specialists like this, when you find them. As of now, of course, they’re rare. What they have is a particular kind of genius that’s not really part of their specific area of expertise as such areas are usually defined and taught. There’s not really even a good univocal word for this kind of genius—which might be significant. Maybe there should be a word; maybe being able to communicate with people outside one’s area of expertise should be taught, and talked about, and considered as a requirement for genuine expertise.</p>
+		</blockquote>
 
 		<p>I think we have a profound responsibility to do that kind of communication and translation in our work. As designers, we’re often the people defining the problem and coming up with solutions.</p>
 
@@ -416,7 +442,7 @@
 		<h2>Further Reading</h2>
 
 			<ul>
-				<li><a href="https://nicelysaid.co"><cite>Nicely Said: Writing for the Web with Style and Purpose</cite></a></li>
+				<li><cite><a href="https://nicelysaid.co">Nicely Said: Writing for the Web with Style and Purpose</a></cite></li>
 				<li><a href="https://www.nicolefenton.com/writing-for-beginners">Writing for Beginners</a></li>
 				<li><a href="https://www.nicolefenton.com/honest-marketing">Honest Marketing</a></li>
 			</ul>
