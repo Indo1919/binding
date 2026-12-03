@@ -1,4 +1,12 @@
 /* Shared rules for every page. */
+
+/* How things in all directions including landing are setup:
+- p class when a paragraph looks different from the ones next to it and class when it repeats
+- section id because the sidebar links jump to it and it is id and not class because each section is only on the page once
+- h3 id for the direction 2 tips the sidebar jumps to
+- div id for the quiz because there is only one
+- div only when nothing else semantically fits */
+
 :root {
 	--base: 1rem;
 
@@ -12,8 +20,8 @@
 	--size-xlg: calc(var(--base) * 2.5);
 	--size-xxlg: calc(var(--base) * 3.5);
 
-	--font-screens: 'VT323', monospace;
-	--font-screens-text: 'IBM Plex Mono', monospace;
+	--font-screens: 'VT323';
+	--font-screens-text: 'IBM Plex Mono';
 	--font-interface: Verdana, Tahoma, sans-serif;
 	--font-words: 'Inter', sans-serif;
 

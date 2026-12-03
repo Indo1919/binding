@@ -162,6 +162,7 @@ h3 {
 	}
 }
 
+/* looks like selected text on an old screen */
 mark {
 	background-color: var(--black);
 	color: var(--white);
@@ -198,6 +199,7 @@ footer {
 		padding-inline: var(--size-xlg);
 	}
 
+	/* sidebar stays between 12rem and 15rem */
 	main {
 		display: grid;
 		grid-template-columns: minmax(12rem, 15rem) 1fr;
@@ -264,6 +266,7 @@ footer {
 		}
 	}
 
+	/* so the title stays in its column when scrolling */
 	h2 {
 		align-self: start;
 		inset-block-start: var(--size-lg);

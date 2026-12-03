@@ -24,6 +24,7 @@ a {
 	color: var(--color-win-title);
 }
 
+/* thin dotted line like 2000s focus */
 a:focus-visible {
 	outline: 0.0625rem dotted var(--black);
 }
@@ -239,7 +240,7 @@ footer {
 			background-color: var(--color-win-title);
 			color: var(--white);
 		}
-		
+
 		p {
 			max-inline-size: 65ch;
 		}
