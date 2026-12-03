@@ -240,10 +240,6 @@ footer {
 			background-color: var(--color-win-title);
 			color: var(--white);
 		}
-
-		p {
-			max-inline-size: 65ch;
-		}
 	}
 
 	/* the document fills the rest of the window */

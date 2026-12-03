@@ -234,6 +234,11 @@ footer {
 		max-inline-size: 100%; /* undoes the 65ch from common so the window fills */
 		font-size: calc(var(--base) * 1.125);
 		padding: calc(var(--base) * 3.5);
+
+		/* keeps lines a comfortable length based on feedback */
+		p {
+			max-inline-size: 65ch;
+		}
 	}
 
 	h1 {
